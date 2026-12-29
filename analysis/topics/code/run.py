@@ -1,8 +1,8 @@
-"""Estimate consumption contrasts for Table 7 and Figure 5."""
+"""Estimate consumption contrasts for Table D7 and Figure D4."""
 import sys
 from pathlib import Path
 if __name__ == "__main__" and Path(__file__).name == 'run.py' and ('--help' in sys.argv or '-h' in sys.argv):
-    print('Estimate consumption contrasts for Table 7 and Figure 5.\nUsage: python run.py [--smoke]')
+    print('Estimate consumption contrasts for Table D7 and Figure D4.\nUsage: python run.py [--smoke]')
     raise SystemExit(0)
 _module = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(_module.parents[1])]

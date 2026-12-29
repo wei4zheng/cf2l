@@ -1,4 +1,4 @@
-"""Write Table S2 from simulations/results/counts.csv and print the figures quoted in Supplement S2."""
+"""Write Table D9 from simulations/results/counts.csv and print simulation diagnostics."""
 import argparse
 import csv
 from decimal import Decimal, ROUND_HALF_UP
@@ -32,8 +32,8 @@ ROWS = [
 ]
 NOTE = ('Each row rests on 500 or 1000 data sets, except for the row with n = 20,000, which rests on 200. The main version and '
         'the linear version use five random splits, and the other three procedures use the whole data set. The breakpoint is '
-        'searched between the 20th and 80th percentiles of X. Figures in parentheses use the wider search range of the analyses '
-        'in the main text (Section S2.1, step 3), which runs from about the 6th to the 94th percentile for n = 5000 and from the '
+        'searched between the 20th and 80th percentiles of X. Figures in parentheses use the wider search range of the split-sample two-segment test '
+        'used in Section 5.5, which runs from about the 6th to the 94th percentile for n = 5000 and from the '
         '5th to the 95th for n = 20,000. In rows with n = 5000 and 1000 data sets, the linear version was run on the first 500. '
         'Two lines is the test of Simonsohn (2018) with clustered standard errors, and end slopes is the test of Lind and '
         'Mehlum (2010). Quadratic requires a significant positive linear term and a significant negative squared term. The '
@@ -57,7 +57,7 @@ def shown(counts, case, test):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=ROOT/'paper'/'tables')
+    parser.add_argument('--output', type=Path, default=ROOT/'details'/'tables')
     out = parser.parse_args().output
     with (ROOT/'simulations'/'results'/'counts.csv').open(encoding='utf8', newline='') as stream:
         counts = {(r['case'], r['test']): (int(r['reported']), int(r['data_sets'])) for r in csv.DictReader(stream)}
@@ -74,7 +74,7 @@ if __name__ == '__main__':
                       *[shown(counts, case, t) for t in ('linear', 'two_lines', 'quadratic', 'end_slopes')]])
     lines += [['']*len(COLUMNS), ['Notes', NOTE]+['']*(len(COLUMNS)-2)]
     out.mkdir(parents=True, exist_ok=True)
-    with (out/'TableS2.csv').open('w', newline='', encoding='utf-8-sig') as stream:
+    with (out/'TableD9.csv').open('w', newline='', encoding='utf-8-sig') as stream:
         csv.writer(stream).writerows(lines)
 
     top = max(CRITERIA, key=lambda c: share(counts, c, 'selected'))

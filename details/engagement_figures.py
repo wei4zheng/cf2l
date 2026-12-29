@@ -1,6 +1,6 @@
 import sys
 if __name__ == '__main__' and '--help' in sys.argv:
-    print('Usage: python paper/engagement_figures.py Write Figures 7 and S1 to S3 from aggregate results.')
+    print('Usage: python details/engagement_figures.py Write Figures D6 to D9 from aggregate results.')
     sys.exit(0)
 import os, sys, tempfile
 from pathlib import Path
@@ -11,7 +11,7 @@ sys.path.insert(0,str(out))
 from engagement_tables import G,H,read,groups,logs,np
 out=out/'figures'
 out.mkdir(exist_ok=True)
-number={3:7,4:'S3',5:'S2',7:'S1'}
+number={3:6,4:9,5:8,7:7}
 tmp=tempfile.TemporaryDirectory(dir=out,prefix='.tmp')
 os.environ['MPLCONFIGDIR']=tmp.name
 import matplotlib as mpl
@@ -136,7 +136,7 @@ def save():
             for a in axes:
                 for label in a.get_yticklabels():
                     label.set_transform(label.get_transform()+ScaledTranslation(0,-.5/600,fig.dpi_scale_trans))
-        fig.savefig(out/f'Figure{number[num]}.{ext}',dpi=600)
+        fig.savefig(out/f'FigureD{number[num]}.{ext}',dpi=600, metadata={"CreationDate": None} if ext == "pdf" else None)
     plt.close(fig)
 
 a=layout(3,15,6.5,1,1,(38,9,35,37,0,0))[0]

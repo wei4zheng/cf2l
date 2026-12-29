@@ -1,43 +1,21 @@
-﻿(a) Exposure level,,,,,,,,
-Sample,Exposure,Outcome,Cluster,Method,Exposures,Combined p,Result,Median breakpoint (s)
-Main,Random,Stay rate,Creator,Cross-validated,134529,0.582,Not supported,16.05
-Main,Random,Stay rate,Creator,Linear,134529,0.540,Not supported,13.22
-Main,Algorithmic,Stay rate,Creator,Cross-validated,104159,<0.001,Inverted U,92.65
-Main,Algorithmic,Stay rate,Creator,Linear,104159,<0.001,Inverted U,91.97
-Main,Random,Long view,Creator,Cross-validated,134529,1.000,Not supported,11.85
-Main,Random,Long view,Creator,Linear,134529,1.000,Not supported,11.85
-Main,Algorithmic,Long view,Creator,Cross-validated,104159,<0.001,Inverted U,88.23
-Main,Algorithmic,Long view,Creator,Linear,104159,<0.001,Inverted U,86.72
-Main,Random,Watch time,Creator,Cross-validated,134529,<0.001,Inverted U,97.37
-Main,Random,Watch time,Creator,Linear,134529,<0.001,Inverted U,97.94
-Main,Algorithmic,Watch time,Creator,Cross-validated,104159,0.008,Inverted U,234.70
-Main,Algorithmic,Watch time,Creator,Linear,104159,0.001,Inverted U,228.80
-Main,Random,Completion,Creator,Cross-validated,134529,1.000,Not supported,11.63
-Main,Random,Completion,Creator,Linear,134529,1.000,Not supported,11.63
-Main,Algorithmic,Completion,Creator,Cross-validated,104159,1.000,Not supported,11.23
-Main,Algorithmic,Completion,Creator,Linear,104159,1.000,Not supported,11.21
-Main,Random,Like,Creator,Cross-validated,134529,1.000,Not supported,11.65
-Main,Random,Like,Creator,Linear,134529,1.000,Not supported,11.65
-Main,Algorithmic,Like,Creator,Cross-validated,104159,0.823,Not supported,11.38
-Main,Algorithmic,Like,Creator,Linear,104159,0.563,Not supported,11.30
-Main,Random,Any interaction,Creator,Cross-validated,134529,1.000,Not supported,41.48
-Main,Random,Any interaction,Creator,Linear,134529,1.000,Not supported,41.31
-Main,Algorithmic,Any interaction,Creator,Cross-validated,104159,0.677,Not supported,11.42
-Main,Algorithmic,Any interaction,Creator,Linear,104159,0.389,Not supported,11.36
-Replication,Algorithmic,Stay rate,Viewer,Cross-validated,300000,<0.001,Inverted U,89.19
-Replication,Algorithmic,Stay rate,Viewer,Linear,300000,<0.001,Inverted U,88.72
-Replication,Algorithmic,Stay rate,Creator,Cross-validated,300000,<0.001,Inverted U,84.17
-Replication,Algorithmic,Stay rate,Creator,Linear,300000,<0.001,Inverted U,86.23
-,,,,,,,,
-(b) Matching gain (video level),,,,,,,,
-Sample,Outcome,Method,Videos,Creators,Combined p,Result,Median breakpoint (s),Breakpoint range (s)
-All videos,Difference in stay rates,Cross-validated,5465,4871,0.016,Inverted U,66.05,"[51.76, 179.01]"
-All videos,Difference in stay rates,Linear,5465,4871,0.019,Inverted U,66.77,"[51.76, 173.26]"
-All videos,Difference in log odds of staying,Cross-validated,5465,4871,0.015,Inverted U,80.05,"[54.45, 161.63]"
-All videos,Difference in log odds of staying,Linear,5465,4871,0.015,Inverted U,77.88,"[54.45, 158.86]"
-All videos,Difference in long view rates,Cross-validated,5465,4871,0.004,Inverted U,74.41,"[58.50, 154.90]"
-All videos,Difference in long view rates,Linear,5465,4871,0.003,Inverted U,79.83,"[61.10, 154.90]"
-≥10 exposures per mode,Difference in stay rates,Cross-validated,2675,2512,0.002,Inverted U,68.53,"[51.78, 94.32]"
-≥10 exposures per mode,Difference in stay rates,Linear,2675,2512,0.001,Inverted U,69.12,"[51.93, 94.32]"
-,,,,,,,,
-Notes,"In Panel (a), the main sample retains up to 20 exposures per video. Breakpoints are the median of the actual test thresholds across 20 splits. The breakpoint range in Panel (b) gives the smallest and the largest breakpoint over the 20 splits and is not a confidence interval. Combined p-values refer to the joint rise-then-fall test without Holm adjustment. “Inverted U” indicates support for both a positive initial slope and a negative final slope. “Not supported” means the joint test did not establish both conditions. “Undetermined” means the test could not yield a decision. In Panel (a), the replication tests use a subsample of 300,000 exposures. In Panel (b), each observation represents one video. Each outcome is the value under algorithmic exposure minus the value under random exposure for the same video. The full sample covers 22 April to 8 May 2022 and includes 5,465 videos by 4,871 creators. Both sample splitting and clustering are by creator. Across 20 splits, the combined p-value is min(1, 2 × median of the split-specific p-values). For each exposure mode, the log odds of staying use a continuity correction of 0.5 added to both the count of stays and the count of non-stays. Video controls include upload type, music type, portrait orientation and frame pixel count.",,,,,,,
+﻿Video duration (s),No fixed effects,Viewer fixed effects,Creator fixed effects,Viewer and creator fixed effects
+8–15,0,0,0,0
+15–25,−0.13 (0.26),−0.31 (0.16),−0.18 (0.17),−0.15 (0.12)
+25–41,1.17 (0.38),0.38 (0.20),0.05 (0.23),−0.47 (0.16)
+41–63,2.20 (0.41),1.25 (0.23),0.40 (0.28),−0.43 (0.20)
+63–81,6.32 (0.49),3.86 (0.27),2.87 (0.36),0.54 (0.25)
+81–100,6.30 (0.52),4.15 (0.29),2.93 (0.39),0.07 (0.26)
+100–129,5.88 (0.53),3.67 (0.29),2.94 (0.40),−0.35 (0.27)
+129–169,4.75 (0.57),2.84 (0.32),2.13 (0.44),−1.63 (0.29)
+169–232,2.41 (0.60),1.37 (0.32),1.15 (0.45),−2.82 (0.30)
+232–510,0.58 (0.64),0.32 (0.33),−0.11 (0.48),−4.15 (0.32)
+Highest group (s),63–81,81–100,100–129,63–81
+Highest minus shortest,6.32,4.15,2.94,0.54
+*p* (rise),<0.001,<0.001,<0.001,0.261
+Highest minus longest,5.74,3.83,3.05,4.69
+*p* (decline),<0.001,<0.001,<0.001,<0.001
+Shape,Inverted U,Inverted U,Inverted U,Decline
+Exposures,"5,534,319","5,534,319","5,223,746","5,223,746"
+Creators,"680,761","680,761","370,188","370,188"
+,,,,
+Notes,"Stay rates under algorithmic exposure relative to the shortest videos, in percentage points, with at most 20 exposures per video. All models include the control variables except topic category, number of hashtags and text length. Standard errors in parentheses are clustered by viewer. “Highest” denotes the duration group with the highest stay rate in the respective model. The *p*-values are one-sided and come from the split-sample test described in Section 4.3, with viewers as the unit of splitting; they do not refer to the individual coefficients. The models with creator fixed effects exclude creators with a single exposure. Of the remaining 370,188 creators, 204,577 published videos in more than one duration group, and the comparison within creators rests on them.",,,

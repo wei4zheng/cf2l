@@ -1,8 +1,8 @@
-"""Write Tables 3, 4, 5, 7, 8, S8, S9 and S10 as CSV files."""
+"""Write Tables D3, D4, D5, D7, D8, D15, D16 and D17 as CSV files."""
 import sys
 from pathlib import Path
 if __name__ == "__main__" and Path(__file__).name == 'gain_tables.py' and ('--help' in sys.argv or '-h' in sys.argv):
-    print('Write Tables 3, 4, 5, 7, 8, S8, S9 and S10 as CSV files.\nUsage: python gain_tables.py')
+    print('Write Tables D3, D4, D5, D7, D8, D15, D16 and D17 as CSV files.\nUsage: python gain_tables.py')
     raise SystemExit(0)
 """Run with python -I -B. No imports from the original figure directory."""
 from pathlib import Path
@@ -45,7 +45,7 @@ def publish(no, title, header, rows, note):
 def write_table(no, title, panels, note):
     width = len(panels[0][1])
     lines = []
-    text = [f'# Table {no}. {title}', '']
+    text = [f'# Table D{no}. {title}', '']
     for label, header, rows in panels:
         assert len(header) == width and all(len(row) == width for row in rows)
         if label:
@@ -56,7 +56,7 @@ def write_table(no, title, panels, note):
             text.append('| ' + ' | '.join(map(str,row)) + ' |')
         text.append('')
     lines.append(['Notes', note])
-    with (out / f'Table{no}.csv').open('w', newline='', encoding='utf-8-sig') as file:
+    with (out / f'TableD{no}.csv').open('w', newline='', encoding='utf-8-sig') as file:
         csv.writer(file).writerows(r + ['']*(width-len(r)) for r in lines)
     md = '\n'.join([*text, '*Notes.* '+note, ''])
     md = re.sub(r'(?<![\w.,])\d{4,}\b(?!\.\d)', lambda m: m[0] if m[0]=='2022' else format(int(m[0]),','), md)
@@ -99,7 +99,7 @@ def segments():
                  ('(b) Matching gain (video level)', header, rows)], note)
 
 def verify_segments():
-    raw = read_csv(out/'Table4.csv')
+    raw = read_csv(out/'TableD4.csv')
     src = exposure_panel()[:-2]
     assert raw[0][0]=='(a) Exposure level' and raw[1:1+len(src)] == src
     start = len(src)+2
@@ -119,7 +119,7 @@ def verify_segments():
     counts = data['counts']
     assert f"{counts['videos']:,} videos by {counts['authors']:,} creators" in raw[-1][1]
     a,b = sum(map(len,src)),sum(map(len,rows))
-    print(f'Table 4: A {a} cells including header, B {b} cells plus 2 sample counts, mismatches 0')
+    print(f'Table D4: A {a} cells including header, B {b} cells plus 2 sample counts, mismatches 0')
     return a,b
 
 def edges(b):
@@ -284,7 +284,7 @@ def verify():
     stats = {}
     tables = {}
     for no in (3,5,7,8):
-        with (out/f'Table{no}.csv').open(encoding='utf-8-sig',newline='') as file:
+        with (out/f'TableD{no}.csv').open(encoding='utf-8-sig',newline='') as file:
             raw = list(csv.reader(file))
         rows = tables[no] = raw[1:-2]
         assert raw[-2]==['']*len(raw[0]) and raw[-1][0]=='Notes' and not any(raw[-1][2:])
@@ -406,7 +406,7 @@ def verify():
         from itertools import zip_longest
         errors.extend(('note',i,x,y) for i,(x,y) in enumerate(zip_longest(actual,wanted)) if x!=y)
         stats[no] = count,len(actual),len(errors)
-        print(f'Table {no}: body {count}, notes {len(actual)}, total {count+len(actual)}, mismatches {len(errors)}')
+        print(f'Table D{no}: body {count}, notes {len(actual)}, total {count+len(actual)}, mismatches {len(errors)}')
         assert not errors, errors
     anchors(tables)
     return stats
@@ -457,7 +457,7 @@ fine_results = load('fine_taste/results/results.json')
 fine_gain = load('fine_taste/results_g/results.json')
 matched_gain = load('fine_taste/results_g/original_matched.json')
 OLD3 = load('gain/results2/results.json')
-with (out / 'Table5.csv').open(encoding='utf-8-sig', newline='') as file:
+with (out / 'TableD5.csv').open(encoding='utf-8-sig', newline='') as file:
     table5 = list(csv.reader(file))
 table5=[row for row in table5 if row[0]!=two_label]
 
@@ -548,7 +548,7 @@ n = {
     'lin': [f(x, 1) for x in whole['linear']['share']],
     'step': [f(x, 1) for x in whole['binned']['share']],
 }
-note="The first measure uses first-level topic categories and the exposures of the videos of the pool from 8 to 21 April. The finer measure uses second-level topic categories and all videos shown in that period (Section 3.2 of the main text). Both range from 0 to 1. G1 to G10 denote duration groups 1 to 10, defined as in Table 5 of the main text, and pp denotes percentage points. Panel (a): the linear models include viewer and video fixed effects, and the logit models control for the viewer's earlier stay rate, the stay rate of the video in other random exposures and the date. The average marginal effects belong to the logit models, with standard errors from the delta method. Standard errors in parentheses are clustered by viewer, and by creator in the last column, which uses at most 20 exposures per video and mode. Two-way clustering is by viewer and creator. Contrasts use the equally weighted mean of the coefficients for G5–G7. Panel (b) compares the two measures on the 13,700 viewers for whom the first measure is defined. In the logit model the viewer's earlier stay rate is computed from the videos of the pool, as in Table 5, or from all videos. The panel was added after the results of Panel (a) were known. Panel (c): the product multiplies the coefficient of taste fit in a duration group by the difference in mean taste fit between the two modes and relates it to the differences in the gain of 8.97 and 5.27 percentage points. Within the model of the gain, an index replaces staying as the outcome: taste fit multiplied by the coefficient of its duration group, or the coefficient of its step, with coefficients from the random exposures of the videos in this model. The model uses 13,700 viewers for the first measure (differences in the gain: 8.79 and 4.76 points) and 26,119 viewers for the finer measure (9.08 and 5.23 points). On the 13,700 viewers, the linear estimate for the finer measure was 10.3% and 19.3%. With coefficients from the random exposures of all videos, the estimates for the finer measure were 10.1% and 17.2% (linear) and 13.8% and 18.1% (twelve steps). Ten steps divide taste fit at its 10th to 90th percentiles, and twelve steps also at its 95th and 99th. Earlier staying in the topic is the viewer's stay rate with videos of the topic from 8 to 21 April, smoothed by adding 10 exposures at the viewer's overall stay rate, minus this overall rate, as a percentile rank. Brackets give the 2.5th and 97.5th percentiles of 300 bootstrap samples of creators. For the product, the difference in the gain is held fixed; within the model of the gain, each sample repeats the estimation of the coefficients, the index and the gain, while the taste-fit scores and the cut points of the steps are held fixed. The rows for the first measure within the model of the gain were computed afterwards for comparison. The threshold set in advance for the rise was 30%. Dashes indicate statistics that do not apply."
+note="The first measure uses first-level topic categories and the exposures of the videos of the pool from 8 to 21 April. The finer measure uses second-level topic categories and all videos shown in that period. Both range from 0 to 1. G1 to G10 denote duration groups 1 to 10, defined as in Table D5, and pp denotes percentage points. Panel (a): the linear models include viewer and video fixed effects, and the logit models control for the viewer's earlier stay rate, the stay rate of the video in other random exposures and the date. The average marginal effects belong to the logit models, with standard errors from the delta method. Standard errors in parentheses are clustered by viewer, and by creator in the last column, which uses at most 20 exposures per video and mode. Two-way clustering is by viewer and creator. Contrasts use the equally weighted mean of the coefficients for G5–G7. Panel (b) compares the two measures on the 13,700 viewers for whom the first measure is defined. In the logit model the viewer's earlier stay rate is computed from the videos of the pool, as in Table D5, or from all videos. The panel was added after the results of Panel (a) were known. Panel (c): the product multiplies the coefficient of taste fit in a duration group by the difference in mean taste fit between the two modes and relates it to the differences in the gain of 8.97 and 5.27 percentage points. Within the model of the gain, an index replaces staying as the outcome: taste fit multiplied by the coefficient of its duration group, or the coefficient of its step, with coefficients from the random exposures of the videos in this model. The model uses 13,700 viewers for the first measure (differences in the gain: 8.79 and 4.76 points) and 26,119 viewers for the finer measure (9.08 and 5.23 points). On the 13,700 viewers, the linear estimate for the finer measure was 10.3% and 19.3%. With coefficients from the random exposures of all videos, the estimates for the finer measure were 10.1% and 17.2% (linear) and 13.8% and 18.1% (twelve steps). Ten steps divide taste fit at its 10th to 90th percentiles, and twelve steps also at its 95th and 99th. Earlier staying in the topic is the viewer's stay rate with videos of the topic from 8 to 21 April, smoothed by adding 10 exposures at the viewer's overall stay rate, minus this overall rate, as a percentile rank. Brackets give the 2.5th and 97.5th percentiles of 300 bootstrap samples of creators. For the product, the difference in the gain is held fixed; within the model of the gain, each sample repeats the estimation of the coefficients, the index and the gain, while the taste-fit scores and the cut points of the steps are held fixed. The rows for the first measure within the model of the gain were computed afterwards for comparison. The threshold set in advance for the rise was 30%. Dashes indicate statistics that do not apply."
 count = 0
 
 
@@ -584,8 +584,8 @@ same_as('bootstrap_draws', [m2['L3']['draws'], fine_results['unrestricted_binned
 
 
 old_check = fine_gain['posthoc_logit']['oldMPure']
-same_as('Table 5 logit review', old_logit[:10], [est(b, s, 3) for b, s in zip(old_check['coefficient'], old_check['SE'], strict=True)])
-same_as('Table 5 logit contrast_review', old_logit[11:], rows_b[0][2:])
+same_as('Table D5 logit review', old_logit[:10], [est(b, s, 3) for b, s in zip(old_check['coefficient'], old_check['SE'], strict=True)])
+same_as('Table D5 logit contrast_review', old_logit[11:], rows_b[0][2:])
 
 
 
@@ -614,7 +614,7 @@ panels = [('(a) Taste fit and staying under random exposure, by duration group',
           ('(b) Contrasts for the two measures on the same 13,700 viewers', header_b, rows_b),
           ('(c) Share of the difference in the matching gain accounted for (%)', header_c, rows_c)]
 width = max(len(h) for _, h, _ in panels)
-text, lines = [f'# Table S9. {title}', ''], []
+text, lines = [f'# Table D16. {title}', ''], []
 for label, header, rows in panels:
     assert all(len(r) == len(header) for r in rows)
     text += ['## ' + label, '']
@@ -623,11 +623,11 @@ for label, header, rows in panels:
 lines.append(['Notes', note])
 md = re.sub(r'(?<!\w)-(?=\d)', '−', '\n'.join([*text, '*Notes.* ' + note, '']))
 assert not re.search(r'[\u4e00-\u9fff]|\b(?:None|nan)\b', md)
-with (out / 'TableS9.csv').open('w', newline='', encoding='utf-8-sig') as file:
+with (out / 'TableD16.csv').open('w', newline='', encoding='utf-8-sig') as file:
     csv.writer(file).writerows(r + [''] * (width - len(r)) for r in lines)
 
 
-with (out / 'TableS9.csv').open(encoding='utf-8-sig', newline='') as file:
+with (out / 'TableD16.csv').open(encoding='utf-8-sig', newline='') as file:
     back = list(csv.reader(file))
 copied = 0
 for a,b in zip([row for row in back[2:19] if row[0]!=two_label],table5[1:16],strict=True):
@@ -650,7 +650,7 @@ source = out.parent.parent / 'analysis/timing/results'
 dash = '—'
 timing = json.loads((source / 'results.json').read_text('utf-8'))
 timing_extra = json.loads((source / 'supplement.json').read_text('utf-8'))
-with (out / 'Table3.csv').open(encoding='utf-8-sig', newline='') as file:
+with (out / 'TableD3.csv').open(encoding='utf-8-sig', newline='') as file:
     table3 = list(csv.reader(file))
 
 
@@ -683,13 +683,13 @@ for i, label in enumerate(labels):
 header_b = ['Model', 'Controls for timing', 'G6 minus G1', 'G6 minus G10', 'Share of the rise removed (%)',
             'Share of the decline removed (%)']
 models = [
-    ('None (model of Table 3, common period)', timing['T0'], None),
+    ('None (model of Table D3, common period)', timing['T0'], None),
     ('Position in session (6 steps), time slot (12), days since upload (2 steps)', timing['T1'], None),
-    ('Model 2, with each control interacted with the duration groups', timing['T2'], timing['reduction']['O1']),
-    ('Model 3 plus earlier exposures of the video (5 steps), interacted with the duration groups', timing['T3'], None),
-    ('Model 3 plus calendar day', timing_extra['T2b'], timing_extra['T2b']['O1']),
-    ('Model 5, with position in 9 steps', timing_extra['T2c'], timing_extra['T2c']['O1']),
-    ('Model 6 plus calendar day interacted with the duration groups', timing_extra['T2d'], timing_extra['T2d']['O1']),
+    ('Specification 2, with each control interacted with the duration groups', timing['T2'], timing['reduction']['O1']),
+    ('Specification 3 plus earlier exposures of the video (5 steps), interacted with the duration groups', timing['T3'], None),
+    ('Specification 3 plus calendar day', timing_extra['T2b'], timing_extra['T2b']['O1']),
+    ('Specification 5, with position in 9 steps', timing_extra['T2c'], timing_extra['T2c']['O1']),
+    ('Specification 6 plus calendar day interacted with the duration groups', timing_extra['T2d'], timing_extra['T2d']['O1']),
 ]
 rows_b = []
 for i, (label, model, removed) in enumerate(models, 1):
@@ -717,7 +717,7 @@ note = (
     f'Panel (a) uses the {before} exposures of the common period before single observations are removed; standard errors in '
     'parentheses are clustered by creator, and G5–G7 is the equally weighted mean of the three groups. '
     f'Panel (b) uses {after} exposures of videos by {creators} creators. '
-    'Model 1 is the model of the matching gain for the common period in Table 3 of the main text, and the other models add controls for '
+    'Specification 1 in this panel reproduces Model 3 (Equation (1)) for the common period. The remaining specifications add controls for '
     'timing to it; all include viewer and video fixed effects, with standard errors clustered by creator. '
     'Position enters in six steps (0, 1–4, 5–9, 10–19, 20–39, 40 or more) or in nine, with the last step divided into '
     '40–79, 80–159, 160–319 and 320 or more. Time slots are six periods of four hours, separately for weekdays and '
@@ -725,10 +725,10 @@ note = (
     'between 9 and 11 April 2022. Earlier exposures of the video are the logarithm of one plus its earlier algorithmic '
     'exposures in the main feed since 8 April among the viewers of the data set, in five steps; they are in part a result '
     "of the algorithm's own choices and were set in advance as a sensitivity analysis only. "
-    'The share removed is one minus the ratio of the difference to that of model 1, with 95% intervals in brackets from '
-    'the delta method, clustered by creator; it was computed for model 3 as specified in advance and for the models added '
-    'afterwards. Models 2 to 4 were specified before the results were known, with model 3 as the main one and 25% of the '
-    'rise as the threshold for a notable part. Models 5 to 7 were added afterwards. In all models the gain was largest in '
+    'The share removed is one minus the ratio of the difference to that of specification 1, with 95% intervals in brackets from '
+    'the delta method, clustered by creator; it was computed for specification 3 as specified in advance and for the models added '
+    'afterwards. Specifications 2 to 4 were specified before the results were known, with specification 3 as the main one and 25% of the '
+    'rise as the threshold for a notable part. Specifications 5 to 7 were added afterwards. In all models the gain was largest in '
     'duration group 6. Dashes indicate statistics that were not computed. G1 to G10 denote duration groups 1 to 10.')
 
 
@@ -755,14 +755,14 @@ bins = timing['binned']['bin_mapping']
 same_as('bin_count', [len(bins[k]) for k in ('posbin', 'slot', 'agebin', 'heatbin')] + [len(timing_extra['binned']['fine'])], [6, 12, 2, 5, 9])
 same_as('nine_bins', timing_extra['pos']['original_bins'], ['0', '1–4', '5–9', '10–19', '20–39', '40–79', '80–159', '160–319', '≥320'])
 flat = {c for r in table3 for c in r}
-assert {rows_b[0][2], rows_b[0][3]} <= flat, 'model 1 vs Table 3 mismatch'
+assert {rows_b[0][2], rows_b[0][3]} <= flat, 'model 1 vs Table D3 mismatch'
 
 
 title = 'Matching gain in the stay rate with controls for the timing of exposures'
 panels = [('(a) Timing of algorithmic relative to random exposures', header_a, rows_a),
           ('(b) Differences in the matching gain with controls for timing (percentage points)', header_b, rows_b)]
 width = max(len(h) for _, h, _ in panels)
-text, lines, grid = [f'# Table S10. {title}', ''], [], []
+text, lines, grid = [f'# Table D17. {title}', ''], [], []
 for label, header, rows in panels:
     assert all(len(r) == len(header) for r in rows)
     text += ['## ' + label, '']
@@ -772,11 +772,11 @@ for label, header, rows in panels:
 lines.append(['Notes', note])
 md = minus('\n'.join([*text, '*Notes.* ' + note, '']))
 assert not re.search(r'[\u4e00-\u9fff]|\b(?:None|nan)\b(?! \(model)', md)
-with (out / 'TableS10.csv').open('w', newline='', encoding='utf-8-sig') as file:
+with (out / 'TableD17.csv').open('w', newline='', encoding='utf-8-sig') as file:
     csv.writer(file).writerows(r + [''] * (width - len(r)) for r in lines)
 
 
-with (out / 'TableS10.csv').open(encoding='utf-8-sig', newline='') as file:
+with (out / 'TableD17.csv').open(encoding='utf-8-sig', newline='') as file:
     back = list(csv.reader(file))
 back = [r for r in back if sum(map(bool, r)) > 2]
 assert [[minus(c) for c in r if c] for r in back] == [[minus(c) for c in r] for r in grid]
@@ -793,7 +793,7 @@ def count(n):return str(int(n))
 def num(x,d=2):return f(x,d)
 def ci(pair,d=2):return f'[{num(pair[0],d)}, {num(pair[1],d)}]'
 cols = ["base", "A1", "A2", "A3h", "A4base", "A4"]
-head = ["Duration group", "No adjustment (Table 3)", "First-level categories", "Second-level categories",
+head = ["Duration group", "No adjustment (Table D3)", "First-level categories", "Second-level categories",
         "First-level categories and other attributes", "16 categories, no adjustment", "16 categories, first-level categories"]
 body = [[GROUPS[k]] + [est(R[c]["one"]["beta"][k], R[c]["one"]["se"][k]) for c in cols] for k in range(1, 10)]
 for n, t in enumerate(("G6 minus G1", "G6 minus G10")):
@@ -820,4 +820,4 @@ part_b = ("## (b) Two measures of staying and two ways of clustering\n\n".strip(
 body = [[t, est(q["diff"], q["se"]), ci(q["ci"]), pval(q["p2"])] for t, q in
         zip(["G6 minus G5", "G6 minus G7", "Mean of G5–G7 minus G1", "Mean of G5–G7 minus G10"], R["F"]["one"]["tests"], strict=True)]
 part_c = ('(c) Duration groups around the peak of the matching gain', ['Contrast','Difference (pp)','95% CI','p (two-sided)'],body)
-publish_panels('S8','Checks on matching gain',[part_a,part_b,part_c],'G1 to G10 denote duration groups 1 to 10, defined as in Table 3 of the main text. All models are versions of the model of Table 3, with viewer and video fixed effects, for the exposures from 22 April to 8 May 2022. Standard errors in parentheses are clustered by creator. Differences are in percentage points (pp). Panel (a): the adjustment adds interactions of the indicator for algorithmic exposure with the topic categories of the videos, where missing values count as a category. The other attributes are upload type, format, resolution, type of music and number of hashtags in the title, which was set to the median for 59 videos without a title. The last two columns use the videos of the 16 first-level categories with at least five videos in each of duration groups 1, 6 and 10. The share removed is one minus the ratio of the difference to that without adjustment for the same videos, with 95% intervals in brackets from the delta method, clustered by creator. Panel (b): “Up to 20” retains at most 20 exposures per video. The recorded playing time counts an exposure as a stay when it exceeds 7 s. Two-way clustering is by viewer and creator. Panel (c) uses the model of Table 3 with all exposures; the p-values are not adjusted for multiple comparisons. CI denotes the confidence interval. Dashes indicate statistics that do not apply or were not computed.')
+publish_panels(15,'Checks on matching gain',[part_a,part_b,part_c],'G1 to G10 denote duration groups 1 to 10, defined as in Table D3. All models are versions of Model 3 (Equation (1)), with viewer and video fixed effects, for the exposures from 22 April to 8 May 2022. Standard errors in parentheses are clustered by creator. Differences are in percentage points (pp). Panel (a): the adjustment adds interactions of the indicator for algorithmic exposure with the topic categories of the videos, where missing values count as a category. The other attributes are upload type, format, resolution, type of music and number of hashtags in the title, which was set to the median for 59 videos without a title. The last two columns use the videos of the 16 first-level categories with at least five videos in each of duration groups 1, 6 and 10. The share removed is one minus the ratio of the difference to that without adjustment for the same videos, with 95% intervals in brackets from the delta method, clustered by creator. Panel (b): “Up to 20” retains at most 20 exposures per video. The recorded playing time counts an exposure as a stay when it exceeds 7 s. Two-way clustering is by viewer and creator. Panel (c) uses Model 3 (Equation (1)) with all exposures; the p-values are not adjusted for multiple comparisons. CI denotes the confidence interval. Dashes indicate statistics that do not apply or were not computed.')

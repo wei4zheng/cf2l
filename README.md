@@ -8,14 +8,13 @@ The paper asks at which length short videos gain most from being recommended. It
 
 | Folder | What it holds |
 |---|---|
-| `paper/` | Programs that write the tables and figures from the stored results, and their output in `paper/tables/` and `paper/figures/` |
-| `analysis/` | One folder for each analysis of the KuaiRand data. `code/` holds the programs and `results/` the stored results |
-| `simulations/` | The simulation study of the two-segment test (Supplement S2) |
-| `cf2l/` | The two-segment test (Supplement S2.1) as a Python package, with its tests |
+| `paper/` | Tables 1–4 in `tables/` and Figures 1–4 in `figures/`. Figure 1 is a finished diagram. |
+| `details/` | Tables D1–D23 and Figures D1–D10, including analyses beyond the paper |
+| `analysis/` | KuaiRand analysis programs in `code/` and aggregate estimates in `results/`, including alternative stay thresholds in `thresholds/` |
+| `cf2l/` | The split-sample two-segment test used in Section 5.5 and its unit tests |
+| `simulations/` | Additional simulations of that test, not reported in the paper |
 
-[REPRODUCE.md](REPRODUCE.md) lists for every table and figure the programs, the stored results and the output file. It also gives the commands for a full rerun.
-
-In `analysis/`, `content_checks/` holds the checks on topics, on the recorded playing time, on the position of the peak and on two-way clustering (Tables 5, S8 and S9, Figure 2). `platform_totals/` turns the platform statistics, which are averages over days and feeds, into totals for one month (Tables S7 and S11 to S15).
+[REPRODUCE.md](REPRODUCE.md) maps the exhibits and numbers in the text to their sources and gives the full sequence of analysis commands.
 
 ## Installation
 
@@ -27,19 +26,21 @@ python -m pip install -r requirements.txt
 
 ## Tables and figures from the stored results
 
-No data download is needed. The first six commands take a few seconds each, the tests about a minute.
+No data download is needed. The plots use Palatino Linotype. Run the four detail table programs first, then build the paper exhibits. The last three programs draw the detail figures and check selected points against the tables.
 
 ```sh
-python paper/engagement_tables.py
-python paper/gain_tables.py
-python paper/simulation_table.py
-python paper/engagement_figures.py
-python paper/gain_figures.py
-python paper/paired_figures.py
-python -m unittest discover -s cf2l/tests
+python details/engagement_tables.py
+python details/gain_tables.py
+python details/simulation_table.py
+python details/threshold_table.py
+python paper/tables.py
+python paper/figures.py
+python details/engagement_figures.py
+python details/gain_figures.py
+python details/paired_figures.py
 ```
 
-Run the tables first, because the programs for the figures compare some of their points with the tables. Figure 1 is a diagram and has no program. The last command runs the 35 tests of the package.
+Keep `paper/figures/Figure1.png` when clearing generated files. Each data figure is saved as PNG and PDF. To run the package tests separately, use `python -m unittest discover -s cf2l/tests`.
 
 ## The two-segment test on other data
 
@@ -68,7 +69,7 @@ data/KuaiRand/
   27K/extracted/KuaiRand-27K/data/*.csv   (from KuaiRand-27K.tar.gz, about 50 GB unpacked)
 ```
 
-The largest version, KuaiRand-27K, is needed only for the finer measure of taste fit, the collaborative score, the timing of exposures and the content checks. The commands are in REPRODUCE.md. Every analysis writes its working files to a `cache/` folder next to its programs. These files contain records of single exposures, so keep them on your own computer.
+The largest version, KuaiRand-27K, is needed only for the finer measure of taste fit, the collaborative score, the timing of exposures and the content checks. The threshold analysis also uses the finer taste measure. The commands are in REPRODUCE.md. Every analysis writes its working files to a `cache/` folder next to its programs. These files contain records of single exposures, so keep them on your own computer.
 
 ## What the stored results contain
 
@@ -76,7 +77,7 @@ The files under `results/` contain estimates, standard errors, counts and group 
 
 ## What has been checked
 
-The programs in `paper/` write the tables and figures of the paper from the stored results, and the 35 tests of the package pass. The complete analysis has not been repeated from the raw data with the arranged programs. REPRODUCE.md gives the details.
+A clean copy rebuilt all 27 CSV tables and 13 data figures from the stored results. The 35 package tests pass. The complete analysis has not been repeated from the raw data with the arranged programs. REPRODUCE.md gives the details.
 
 ## License
 

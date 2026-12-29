@@ -1,0 +1,38 @@
+﻿(a) Matching gain (percentage points),,,,,,,,
+Threshold,Per video,G6 minus G1,t,G6 minus G10,t,Exposures,Videos,
+More than 3 s,All,6.97 (1.05),6.62,3.57 (1.09),3.28,"1,073,392",5465,
+More than 3 s,Up to 20,6.38 (1.36),4.69,4.79 (1.43),3.35,"164,282",5465,
+More than 5 s,All,8.20 (1.07),7.66,4.38 (1.05),4.16,"1,073,392",5465,
+More than 5 s,Up to 20,6.31 (1.32),4.78,4.17 (1.33),3.13,"164,282",5465,
+More than 7 s,All,8.73 (1.10),7.95,4.88 (1.03),4.73,"1,073,392",5465,
+More than 7 s,Up to 20,7.64 (1.28),5.98,4.55 (1.32),3.45,"164,282",5465,
+More than 10 s,All,10.66 (1.10),9.73,6.26 (1.01),6.20,"1,073,392",5465,
+More than 10 s,Up to 20,9.67 (1.23),7.88,5.02 (1.26),3.98,"164,282",5465,
+"More than 10 s, longer videos only",All,11.04 (1.15),9.56,6.26 (1.01),6.21,"1,048,404",5328,
+"More than 10 s, longer videos only",Up to 20,9.45 (1.30),7.25,5.10 (1.26),4.03,"160,020",5328,
+,,,,,,,,
+(b) Shape of the curves with the full set of controls,,,,,,,,
+Threshold,"Random, up to 20","Random, all","Algorithmic, up to 20","Algorithmic, all",,,,
+More than 3 s,Fall only (1.000; 0.010),Fall only (1.000; <0.001),Rise then fall (0.001; 0.003),Rise then fall (0.012; <0.001),,,,
+More than 5 s,Fall only (1.000; 0.002),Fall only (1.000; <0.001),Rise then fall (<0.001; <0.001),Rise then fall (0.021; <0.001),,,,
+More than 7 s,Fall only (1.000; 0.002),Fall only (1.000; <0.001),Rise then fall (<0.001; <0.001),Rise then fall (0.016; <0.001),,,,
+More than 10 s,Fall only (0.415; <0.001),Fall only (0.981; <0.001),Rise then fall (<0.001; <0.001),Rise then fall (0.001; <0.001),,,,
+"More than 10 s, longer videos only",Fall only (0.730; <0.001),Fall only (1.000; <0.001),Rise then fall (<0.001; <0.001),Rise then fall (0.001; <0.001),,,,
+,,,,,,,,
+(c) Shape of the curves with viewer fixed effects,,,,,,,,
+Threshold,"Random, up to 20","Random, all","Algorithmic, up to 20","Algorithmic, all",,,,
+More than 3 s,Inconclusive (1.000; 0.159),Fall only (1.000; 0.024),Rise then fall (0.001; 0.006),Rise then fall (0.017; 0.001),,,,
+More than 5 s,Fall only (1.000; 0.018),Fall only (1.000; <0.001),Rise then fall (<0.001; <0.001),Rise then fall (0.031; <0.001),,,,
+More than 7 s,Fall only (0.913; 0.004),Fall only (0.680; <0.001),Rise then fall (<0.001; <0.001),Rise then fall (0.015; <0.001),,,,
+More than 10 s,Rise then fall (0.033; <0.001),Rise then fall (0.029; <0.001),Rise then fall (<0.001; <0.001),Rise then fall (<0.001; <0.001),,,,
+"More than 10 s, longer videos only",Rise then fall (0.038; <0.001),Fall only (0.132; <0.001),Rise then fall (<0.001; <0.001),Rise then fall (0.002; <0.001),,,,
+,,,,,,,,
+(d) Taste fit and staying under random exposure (percentage points),,,,,,,,
+Threshold,First measure: G5–G7 minus G1,p,G5–G7 minus G10,p,Finer measure: G5–G7 minus G1,p,G5–G7 minus G10,p
+More than 3 s,2.26 (0.74),0.002,2.06 (0.74),0.003,0.77 (0.61),0.103,2.88 (0.59),<0.001
+More than 5 s,1.19 (0.65),0.034,3.08 (0.64),<0.001,0.37 (0.55),0.249,3.68 (0.53),<0.001
+More than 7 s,1.46 (0.59),0.007,2.85 (0.58),<0.001,1.55 (0.50),0.001,3.23 (0.48),<0.001
+More than 10 s,2.49 (0.51),<0.001,2.53 (0.52),<0.001,3.17 (0.45),<0.001,3.16 (0.43),<0.001
+"More than 10 s, longer videos only",1.99 (0.56),<0.001,2.53 (0.52),<0.001,2.71 (0.49),<0.001,3.14 (0.43),<0.001
+,,,,,,,,
+Notes,"G1 to G10 denote duration groups 1 to 10, defined as in Section 4.2. An exposure counts as a stay when its recorded playing time exceeds the threshold; for a video that is not longer than the threshold, it counts when the video was played to the end. “Longer videos only” excludes videos of up to 10 s and leaves the duration groups unchanged. “Up to 20” retains at most 20 exposures per video. Panel (a): versions of Model 3 (Equation (1)), with standard errors in parentheses clustered by creator. Panels (b) and (c): classification by the shape test of Section 4.3, with the one-sided p-values for the rise and for the fall in parentheses. Panel (b) uses the controls of Models 1 and 2, and Panel (c) viewer fixed effects and the reduced set of controls, as in Table D6b. Panel (d): versions of Model 4 with viewer and video fixed effects, with standard errors in parentheses clustered by viewer and Holm-adjusted one-sided p-values; 13,700 viewers for the first measure and 26,102 for the finer measure.",,,,,,,

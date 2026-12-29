@@ -1,8 +1,8 @@
-"""Write Figures 3 to 6 as PDF and PNG files."""
+"""Write Figures D2 to D5 as PDF and PNG files."""
 import sys
 from pathlib import Path
 if __name__ == "__main__" and Path(__file__).name == 'gain_figures.py' and ('--help' in sys.argv or '-h' in sys.argv):
-    print('Write Figures 3 to 6 as PDF and PNG files.\nUsage: python gain_figures.py (run gain_tables.py first)')
+    print('Write Figures D2 to D5 as PDF and PNG files.\nUsage: python gain_figures.py (run gain_tables.py first)')
     raise SystemExit(0)
 import os, tempfile
 from pathlib import Path
@@ -45,7 +45,7 @@ def layout(n,w,h,rows,cols,margins,titles):
     global fig, axes, num, table, counts
     num=n
     counts=np.zeros(4,dtype=int)
-    with (out.parent/'tables'/f'Table{[3,5,7,8][n-3]}.csv').open(encoding='utf-8-sig',newline='') as f:
+    with (out.parent/'tables'/f'TableD{[3,5,7,8][n-3]}.csv').open(encoding='utf-8-sig',newline='') as f:
         table=list(csv.reader(f))
     fig,aa=plt.subplots(rows,cols,figsize=(w/2.54,h/2.54),dpi=600,squeeze=False)
     axes=list(aa.flat)
@@ -166,7 +166,7 @@ def save():
             for a in axes:
                 for label in a.get_yticklabels():
                     label.set_transform(label.get_transform()+ScaledTranslation(0,-.5/600,fig.dpi_scale_trans))
-        fig.savefig(out/f'Figure{num}.{ext}',dpi=600)
+        fig.savefig(out/f'FigureD{num-1}.{ext}',dpi=600, metadata={"CreationDate": None} if ext == "pdf" else None)
     plt.close(fig)
 
 def draw():

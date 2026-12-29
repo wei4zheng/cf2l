@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 if __name__ == "__main__" and "--help" in sys.argv:
-    print("Usage: python paired_figures.py    Draw Figures 2 and S4 from stored summaries.")
+    print("Usage: python paired_figures.py    Draw Figures D1 and D10 from stored summaries.")
     raise SystemExit(0)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import os, tempfile, json
@@ -138,7 +138,7 @@ def save():
             for a in axes:
                 for label in a.get_yticklabels():
                     label.set_transform(label.get_transform()+ScaledTranslation(0,-.5/600,fig.dpi_scale_trans))
-        fig.savefig(out/f"Figure{2 if num==2 else 'S4'}.{ext}",dpi=600)
+        fig.savefig(out/f"FigureD{1 if num==2 else 10}.{ext}",dpi=600, metadata={"CreationDate": None} if ext == "pdf" else None)
     plt.close(fig)
 
 def old_curve(k):

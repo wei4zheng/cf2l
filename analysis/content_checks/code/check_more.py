@@ -21,7 +21,7 @@ errors={k:max(np.max(abs(np.array(a[k][col])-ref1[k][col])) for col in ['beta','
 print('Explicit check',errors,a['negative'])
 assert max(errors.values())<1e-7
 checks=dict(A1=errors)
-# Table 3 also reports a separate four-outcome family for each endpoint.
+# Table D3 also reports a separate four-outcome family for each endpoint.
 for name,rows in [('base',both),('cap',np.r_[cap(r),cap(S)])]:
     i,h,d=prune(rows)
     z=pdesign(i,[0,1,3,5])

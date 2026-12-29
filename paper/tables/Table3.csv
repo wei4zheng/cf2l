@@ -1,19 +1,21 @@
-﻿Duration group,Videos,"Fixed effects, all exposures (pp)","Fixed effects, up to 20 per video (pp)","Stay rate, random exposure (%)","Stay rate, algorithmic exposure (%)",Difference (pp),95% CI (pp),Rate ratio,95% CI (ratio),Log-odds difference,95% CI (log odds)
-G1,571,0,0,23.82,42.99,19.16,"[17.14, 21.18]",1.804,"[1.688, 1.919]",0.880,"[0.782, 0.972]"
-G2,538,1.90 (1.03),1.02 (1.16),23.93,45.22,21.28,"[19.50, 23.20]",1.889,"[1.794, 1.991]",0.964,"[0.886, 1.045]"
-G3,562,4.94 (1.09),4.02 (1.25),23.48,49.52,26.03,"[23.90, 27.94]",2.109,"[1.984, 2.236]",1.162,"[1.066, 1.248]"
-G4,551,6.00 (1.10),4.94 (1.23),24.14,51.68,27.53,"[25.72, 29.54]",2.140,"[2.034, 2.261]",1.212,"[1.132, 1.299]"
-G5,542,8.32 (1.11),7.76 (1.25),24.46,56.26,31.81,"[29.62, 34.24]",2.301,"[2.153, 2.466]",1.380,"[1.277, 1.494]"
-G6,512,8.97 (1.12),7.98 (1.28),22.65,54.58,31.93,"[29.72, 34.01]",2.410,"[2.268, 2.546]",1.412,"[1.312, 1.503]"
-G7,548,7.64 (1.08),7.48 (1.27),23.70,53.46,29.76,"[27.71, 31.67]",2.256,"[2.108, 2.392]",1.308,"[1.208, 1.398]"
-G8,531,6.02 (1.10),6.91 (1.30),23.20,51.24,28.04,"[25.90, 30.03]",2.209,"[2.075, 2.351]",1.247,"[1.147, 1.340]"
-G9,541,4.35 (1.07),4.54 (1.18),22.87,49.01,26.14,"[24.00, 28.26]",2.143,"[1.996, 2.297]",1.176,"[1.073, 1.283]"
-G10,569,3.70 (0.99),3.05 (1.18),21.40,46.15,24.76,"[23.10, 26.42]",2.157,"[2.039, 2.290]",1.147,"[1.069, 1.230]"
-G6 minus G1,—,8.97 (1.12),7.98 (1.28),—,—,12.77,"[9.83, 15.66]",0.605,"[0.422, 0.777]",0.532,"[0.396, 0.666]"
-t,—,8.02,6.24,—,—,—,—,—,—,—,—
-Holm-adjusted p (one-sided),—,<0.001,<0.001,—,—,—,—,—,—,—,—
-G6 minus G10,—,5.27 (1.05),4.93 (1.32),—,—,7.17,"[4.41, 9.61]",0.253,"[0.065, 0.412]",0.265,"[0.137, 0.373]"
-t,—,5.01,3.73,—,—,—,—,—,—,—,—
-Holm-adjusted p (one-sided),—,<0.001,<0.001,—,—,—,—,—,—,—,—
-,,,,,,,,,,,
-Notes,"G1 to G10 denote duration groups 1 to 10, which start at approximately 8, 15, 25, 41, 63, 81, 100, 129, 169 and 232 s, respectively. The sample covers 22 April to 8 May 2022 and includes 5,465 videos by 4,871 creators, with 861,598 random and 211,807 algorithmic exposures. Fixed-effects coefficients measure how much the gain from algorithmic over random exposure differs from the gain in G1, the reference group, in percentage points (pp). Models include viewer and video fixed effects and the reduced set of controls. Standard errors in parentheses are clustered by creator. After singleton removal, the models use 1,073,392 exposures under “All exposures” and 164,282 under “Up to 20 per video” (at most 20 exposures per video). For each contrast and exposure limit separately, the Holm correction covers four outcomes (stay rate, long view, profile visit and like). The two stay rates and the last three measures use video weights of nₐ × nᵣ / (nₐ + nᵣ), where nₐ and nᵣ count algorithmic and random exposures per video. Differences subtract the random value from the algorithmic value. The rate ratio divides the algorithmic rate by the random rate. These group levels need not equal the fixed-effects estimates relative to G1. Confidence intervals (CIs) use 500 bootstrap samples drawn by creator.",,,,,,,,,,
+﻿Analysis,Intermediate minus shortest (pp),Intermediate minus longest (pp),Inverted U
+Model 3 of Table 2,8.97 (1.12),5.27 (1.05),Yes
+Mean of 63–129 s as the intermediate duration,8.31 (0.89),4.61 (0.79),Yes
+*Content of the videos*,,,
+Gain varies across 188 second-level topic categories,6.66 (1.03),4.69 (0.98),Yes
+Gain varies across 39 first-level categories and other features,5.39 (1.33),5.07 (0.99),Yes
+*Threshold for staying*,,,
+More than 3 s,6.97 (1.05),3.57 (1.09),Yes
+More than 5 s,8.20 (1.07),4.38 (1.05),Yes
+More than 10 s,10.66 (1.10),6.26 (1.01),Yes
+*Exposures*,,,
+At most 20 exposures per video,7.98 (1.28),4.93 (1.32),Yes
+Controls for the timing of exposures,8.77 (1.10),5.42 (1.03),Yes
+*Consumption-related videos*,,,
+Stay rate,8.93 (1.78),5.29 (1.56),Yes
+*Other outcomes*,,,
+Long view,10.72 (1.05),7.16 (0.92),Yes
+Profile visit,1.33 (0.28),1.23 (0.29),Yes
+Like,−1.10 (0.25),0.38 (0.17),No
+,,,
+Notes,"Each row re-estimates Model 3 of Table 2 with one change. The intermediate duration is 81–100 s, which is compared with 8–15 s and 232–510 s; the second row uses the mean of the three groups from 63 to 129 s instead. The other features are upload type, format, resolution, type of music and number of hashtags. The alternative thresholds use the recorded playing time; with the threshold of 10 s, videos of up to 10 s count as stays when they were played to the end. The controls for timing are the position of the exposure in the viewing session, the time slot and the days since upload, each interacted with the duration groups. For the 894 consumption-related videos, five duration groups are used, and 63–100 s is compared with 8–25 s and 169–510 s. Standard errors in parentheses are clustered by creator, and pp denotes percentage points. All one-sided *p*-values are below 0.001, except those for likes (*p* = 1.000 and *p* = 0.014).",,

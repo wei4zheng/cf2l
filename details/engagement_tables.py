@@ -1,6 +1,6 @@
 import sys
 if __name__ == '__main__' and '--help' in sys.argv:
-    print('Usage: python paper/engagement_tables.py Write the engagement CSV tables from aggregate results.')
+    print('Usage: python details/engagement_tables.py Write the engagement CSV tables from aggregate results.')
     sys.exit(0)
 import os
 for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):
@@ -39,8 +39,8 @@ def verdict(r):
     return {'rise_then_fall':'Rise then fall','rise_only':'Rise only','fall_only':'Fall only','undetermined':'Inconclusive'}[s]
 def interval(v,fn=pct):return '['+', '.join(map(fn,v))+']'
 def publish(no,title,panels,note):
-    fname=out/('Table'+str(no))
-    title=f'Table {no}. '+title
+    fname=out/('TableD'+str(no))
+    title=f'Table D{no}. '+title
     text=['# '+title,'']
     lines=[]
     for label,h,rows in panels:
@@ -88,7 +88,7 @@ def one():
     for k,label in zip(['X1',*actions,'show'],['Duration (s)','Likes','Comments','Shares','Follows','Exposures']):
         count,*summary=monthly['desc'][k]
         rows.append([label if k=='X1' else 'ln(1 + '+label.lower()+')',count,*map(f,summary)])
-    publish('S12','Monthly totals',[('', ['Measure','Videos','Mean','SD','Median'],rows)],'Likes, comments, shares, follows and exposures are numbers for one month. SD denotes the sample standard deviation.')
+    publish(19,'Monthly totals',[('', ['Measure','Videos','Mean','SD','Median'],rows)],'Likes, comments, shares, follows and exposures are numbers for one month. SD denotes the sample standard deviation.')
     rows=[]
     for m in modes:
         r=read(H,'sample_K')['S']['cap' if m=='cap' else 'after']
@@ -99,7 +99,7 @@ def one():
             means.append(val(i,np.average(a['mean'],weights=a['counts'])))
         rows.append([modes[m],*[r[k] for k in ('n','users','videos','authors')],*means])
     panels.append(('(c) Replication sample, algorithmic exposure',['Per video','Exposures','Viewers','Videos','Creators',*map(metric,range(1,5))],rows))
-    publish(1,'Descriptive statistics',panels,limit+'The main sample uses KuaiRand-Pure. The replication sample excludes main-sample videos from the main recommendation feed of KuaiRand-1K. SD denotes the sample standard deviation, and P1 to P99 denote percentiles. The stay rate uses the platform’s indicator (Section 3.2). Watch time is top-coded at the 99th percentile of each full log. Completion requires a watch time at least as long as the video. Any interaction includes likes, comments, shares and follows. Interaction percentages use two decimals.')
+    publish(1,'Descriptive statistics',panels,limit+'The main sample uses KuaiRand-Pure. The replication sample excludes main-sample videos from the main recommendation feed of KuaiRand-1K. SD denotes the sample standard deviation, and P1 to P99 denote percentiles. The stay rate uses the platform’s indicator (Section 4.2). Watch time is top-coded at the 99th percentile of each full log. Completion requires a watch time at least as long as the video. Any interaction includes likes, comments, shares and follows. Interaction percentages use two decimals.')
 def curves():
     for m in modes:
         rows=[]
@@ -110,7 +110,7 @@ def curves():
                 h=read(G,'Holm_'+m)[n] if i!=1 else r
                 rows.append([metric(i),logs[l],*[val(i,x) for x in r['mean']],verdict(h),*[pval(h[k if i!=1 else 'p_'+k]) for k in ['first','last']]])
         title='Adjusted engagement by duration group, '+('up to 20 exposures per video' if m=='cap' else 'all exposures')
-        publish(2 if m=='cap' else 'S3',title,[('', ['Outcome','Exposure',*gh,'Pattern','Rise p','Fall p'],rows)],gnotes+'Estimates use the full set of controls. Stay rate uses unadjusted p-values and the original classification. All other classifications and p-values use the Holm correction. Watch time is in seconds. Like and any interaction are percentages with two decimals. Other percentages use one decimal.')
+        publish(2 if m=='cap' else 10,title,[('', ['Outcome','Exposure',*gh,'Pattern','Rise p','Fall p'],rows)],gnotes+'Estimates use the full set of controls. Stay rate uses unadjusted p-values and the original classification. All other classifications and p-values use the Holm correction. Watch time is in seconds. Like and any interaction are percentages with two decimals. Other percentages use one decimal.')
 def exposure_panel():
     rows=[]
     def add(d,n,sample,l,i,c,method):
@@ -133,7 +133,7 @@ def four():
     for m in modes:
         for k,r in read(G,'comparisons_'+m).items():
             b.append([modes[m],' minus '.join(labels[t].lower() if i else labels[t] for i,t in enumerate(k.split('-'))),pct(r['diff'],2),pct(r['se'],2),pval(r['holm'])])
-    publish('S4','Stay rates across viewer and video subgroups',[('(a) Duration patterns',['Subgroup',*[logs[l]+', '+modes[m].lower() for l in logs for m in modes]],a),('(b) Algorithmic exposure, between-subgroup differences in the group 6 minus group 1 contrast',['Per video','Comparison','Difference (pp)','SE (pp)','Holm p'],b)],limit+f'Shorter tenure includes viewers registered for at most {int(read(G,"viewers")["median"]):,} days. Category numbers identify platform content categories. Other categories exclude all five listed categories. Panel (a) uses original stay-rate classifications. An empty group in a split precludes classification. Panel (b) reports percentage points and Holm-adjusted p-values. The abbreviation pp denotes percentage points, and SE denotes the standard error.')
+    publish(11,'Stay rates across viewer and video subgroups',[('(a) Duration patterns',['Subgroup',*[logs[l]+', '+modes[m].lower() for l in logs for m in modes]],a),('(b) Algorithmic exposure, between-subgroup differences in the group 6 minus group 1 contrast',['Per video','Comparison','Difference (pp)','SE (pp)','Holm p'],b)],limit+f'Shorter tenure includes viewers registered for at most {int(read(G,"viewers")["median"]):,} days. Category numbers identify platform content categories. Other categories exclude all five listed categories. Panel (a) uses original stay-rate classifications. An empty group in a split precludes classification. Panel (b) reports percentage points and Holm-adjusted p-values. The abbreviation pp denotes percentage points, and SE denotes the standard error.')
 def five():
     r=read(H,'rules')
     assert r['algorithmic']=='replicated' and r['random']=='insufficient_sample'
@@ -155,7 +155,7 @@ def five():
     tabs=read(H,'sample_K')['tabs']
     panels.append(('(c) Replication sample by feed, all algorithmic exposures',['Feed','Exposures','Click rate (%)','Zero watch time (%)'],[[label,tabs[t]['n'],pct(tabs[t]['click']),pct(tabs[t]['zero'])] for t,label in zip('1024',feeds.values())]))
     panels.append(('(d) Adjusted means by feed',['Feed',*h],results(feeds,[1,3],by_feed=True)))
-    publish('S6','Replication and variation across feeds',panels,limit+gnotes+'Feed 1 is the main recommendation feed. Panels (a) and (d) use reduced controls and original, unadjusted pattern tests. Click rate is the percentage of exposures flagged as clicks by the platform. It equals the stay rate in Feed 1 and may have a different meaning in other feeds. The algorithmic replication criterion uses up to 20 exposures per video.')
+    publish(13,'Replication and variation across feeds',panels,limit+gnotes+'Feed 1 is the main recommendation feed. Panels (a) and (d) use reduced controls and original, unadjusted pattern tests. Click rate is the percentage of exposures flagged as clicks by the platform. It equals the stay rate in Feed 1 and may have a different meaning in other feeds. The algorithmic replication criterion uses up to 20 exposures per video.')
 def six():
     header=['Measure','Videos',*gh,'Pattern']
     for sample in ['P','K']:
@@ -168,11 +168,11 @@ def six():
         if sample=='P':
             main=rows
         else:
-            publish('S13','Platform measures in the video sample',[('',header,rows)],'G1 to G10 denote the duration groups of the main text, which start at approximately 8, 15, 25, 41, 63, 81, 100, 129, 169 and 232 s, respectively. The table uses the 50,233 videos of the video sample whose duration lies within the range of the main sample. Plays of each kind are divided by exposures for the 50,232 videos with at least 20 exposures in the month. Values are adjusted means. Patterns come from the shape test of the main text without Holm adjustment.')
+            publish(20,'Platform measures in the video sample',[('',header,rows)],'G1 to G10 denote the duration groups of Section 4.2, which start at approximately 8, 15, 25, 41, 63, 81, 100, 129, 169 and 232 s, respectively. The table uses the 50,233 videos of the video sample whose duration lies within the range of the main sample. Plays of each kind are divided by exposures for the 50,232 videos with at least 20 exposures in the month. Values are adjusted means. Patterns come from the shape test of Section 4.3 without Holm adjustment.')
     b=[]
     for l in logs:
         for m in modes:b.append([logs[l],modes[m],*map(pct,read(H,'agree_'+l+m)['seven'])])
-    publish('S7','Platform measures',[('(a) Adjusted platform measures',header,main),
+    publish(14,'Platform measures',[('(a) Adjusted platform measures',header,main),
         ('(b) Exposures with more than 7 s of viewing (%)',['Exposure','Per video',*gh],b)],"“Up to 20” retains at most 20 exposures per video. G1 to G10 denote duration groups 1 to 10, which start at approximately 8, 15, 25, 41, 63, 81, 100, 129, 169 and 232 s, respectively. Panel (a) uses the platform's statistics for one month, which cover all feeds. The platform reports averages over records, one for each day and feed, and the monthly numbers are these averages multiplied by the number of records. Plays of each kind are divided by exposures; every video had at least 20 exposures in the month. Patterns come from the shape test without Holm adjustment. Panel (b) gives unadjusted shares of the exposures in the main recommendation feed with a recorded playing time of more than 7 s.")
 def seven():
     rows=[]
@@ -186,7 +186,7 @@ def seven():
         r.extend([pct(z['attenuation']),interval(z['ci'])] if 'attenuation' in z else [dash,dash])
         rows.append(r)
     edge=monthly['edges']
-    publish('S14','Engagement and exposure in the upper tail of video duration',[('', ['Outcome','Total difference','Total t','Adjusted difference','Adjusted t','Rate difference (pp)','Rate t','Attenuation (%)','95% CI (%)'],rows)],f'The contrast compares videos lasting at least {f(edge[8])} s with those lasting {f(edge[7])} to under {f(edge[8])} s. Adjusted estimates additionally control for ln(1 + exposures). Rates divide the monthly numbers by exposures for videos with at least 20 exposures in the month. Rate differences use percentage points (pp). Attenuation equals one minus the adjusted difference divided by the total difference. Its interval uses 500 bootstrap samples of creators. Dashes indicate inapplicable estimates or an absolute total t below 1.96. CI denotes the confidence interval.')
+    publish(21,'Engagement and exposure in the upper tail of video duration',[('', ['Outcome','Total difference','Total t','Adjusted difference','Adjusted t','Rate difference (pp)','Rate t','Attenuation (%)','95% CI (%)'],rows)],f'The contrast compares videos lasting at least {f(edge[8])} s with those lasting {f(edge[7])} to under {f(edge[8])} s. Adjusted estimates additionally control for ln(1 + exposures). Rates divide the monthly numbers by exposures for videos with at least 20 exposures in the month. Rate differences use percentage points (pp). Attenuation equals one minus the adjusted difference divided by the total difference. Its interval uses 500 bootstrap samples of creators. Dashes indicate inapplicable estimates or an absolute total t below 1.96. CI denotes the confidence interval.')
 def eight():
     r=read(H,'ad_duration')
     panels=[('(a) Duration percentiles of advertising videos (s)',['1K sample','Videos',*['P'+str(round(x*100)) for x in r['q']]],[
@@ -216,8 +216,8 @@ def eight():
         fn=f if i==3 else pct
         rows.append([outcomes[i]+(' (s)' if i==3 else ' (pp)'),fn(r['difference'][j]),interval([v[j] for v in r['interval']],fn)])
     panels.append(('(f) Difference in long–short contrasts, algorithmic minus random exposure in Pure',['Outcome','Difference','95% CI'],rows))
-    publish('S11','Advertising videos across all positive durations',panels,'“Up to 20” retains at most 20 exposures per video. 1K denotes KuaiRand-1K and Pure denotes KuaiRand-Pure. G1 to G5 denote five duration groups, ordered by duration, with ties broken by video identifier. Feed 1 is the main recommendation feed. Patterns in Panel (c) come from the shape test of the main text without Holm adjustment. Like percentages use two decimals. Panel (d) reports the logarithm of the exposures in one month and the rates of valid plays and likes per exposure. In Pure, short videos last at most 121.65 s. The intervals in Panel (f) use a bootstrap over videos. Differences in rates are in percentage points (pp). CI denotes the confidence interval, and P1 to P99 denote percentiles.')
-def supplementary():
+    publish(18,'Advertising videos across all positive durations',panels,'“Up to 20” retains at most 20 exposures per video. 1K denotes KuaiRand-1K and Pure denotes KuaiRand-Pure. G1 to G5 denote five duration groups, ordered by duration, with ties broken by video identifier. Feed 1 is the main recommendation feed. Patterns in Panel (c) come from the shape test of Section 4.3 without Holm adjustment. Like percentages use two decimals. Panel (d) reports the logarithm of the exposures in one month and the rates of valid plays and likes per exposure. In Pure, short videos last at most 121.65 s. The intervals in Panel (f) use a bootstrap over videos. Differences in rates are in percentage points (pp). CI denotes the confidence interval, and P1 to P99 denote percentiles.')
+def viewer_matching():
     rows=[]
     for a,label in [('valid','Valid plays (%)'),('like_total','ln(1 + likes)'),('show',platform['show'])]:
         result=monthly['valid_play' if a=='valid' else a]
@@ -225,7 +225,7 @@ def supplementary():
             r=result[k]
             fn=pct if a=='valid' else lambda x:f(x,3)
             rows.append([label,'Baseline' if k=='base' else 'Creator fixed effects',result['n'],*map(fn,r['mean' if k=='base' else 'beta'][:10]),r['peak'],*[v for j in ['first','last'] for v in (fn(r[j]['diff']),f(r[j]['t']))]])
-    publish('S15','Comparisons within creators in the video sample',[('', ['Outcome','Model','Videos',*gh,'Peak','Peak minus G1','t vs. G1','Peak minus G10','t vs. G10'],rows)],'G1 to G10 denote ten duration groups, from the shortest to the longest videos. The baseline rows give adjusted means. The rows with creator fixed effects give deviations within creators, with group coefficients constrained to sum to zero. The peak is the group with the largest value. Valid plays are divided by exposures for videos with at least 20 exposures in the month. Differences in rates are in percentage points. A dash indicates a comparison of a group with itself.')
+    publish(22,'Comparisons within creators in the video sample',[('', ['Outcome','Model','Videos',*gh,'Peak','Peak minus G1','t vs. G1','Peak minus G10','t vs. G10'],rows)],'G1 to G10 denote ten duration groups, from the shortest to the longest videos. The baseline rows give adjusted means. The rows with creator fixed effects give deviations within creators, with group coefficients constrained to sum to zero. The peak is the group with the largest value. Valid plays are divided by exposures for videos with at least 20 exposures in the month. Differences in rates are in percentage points. A dash indicates a comparison of a group with itself.')
     r=read(G,'profile')
     panels=[]
     labels={'register_days':'ln(1 + days registered)','follow_user_num':'ln(1 + accounts followed)','fans_user_num':'ln(1 + followers)','full_active':'Fully active (%)','avg':'Mean exposures per video','median':'Median exposures per video','A':'Relative tolerance (pp)','B':'Baseline stay rate (%)'}
@@ -241,9 +241,9 @@ def supplementary():
     for m in modes:
         z=read(G,'matching_'+m)
         for k in ['base','extra']:a.append([modes[m],'Baseline controls' if k=='base' else 'Adding viewer propensities',*map(pct,z[k]['mean'])])
-        b.append([modes[m],*[pct(z[k],2) for k in ['original','adjusted','change']],pct(z['ratio']),interval(z['ci'],lambda x:pct(x,2)),{'not_met':'Criterion unmet','supplementary':'Supplementary','met':'Criterion met'}[z['decision']]])
+        b.append([modes[m],*[pct(z[k],2) for k in ['original','adjusted','change']],pct(z['ratio']),interval(z['ci'],lambda x:pct(x,2)),{'not_met':'Criterion unmet','supplementary':'Additional check','met':'Criterion met'}[z['decision']]])
     panels.extend([('(d) Adjusted stay rates under algorithmic exposure (%)',['Per video','Model',*gh],a),('(e) Change in the group 6 minus group 1 contrast',['Per video','Baseline (pp)','Adjusted (pp)','Reduction (pp)','Reduction (%)','95% CI (pp)','Assessment'],b)])
-    publish('S5','Viewer characteristics and matching by video duration',panels,limit+gnotes+f'Viewer propensities use random exposures. Relative tolerance is the difference in stay rates above versus at or below {f(r["median"])} s, requiring at least ten exposures on each side. Baseline stay rate uses all random exposures per viewer. A dash denotes an unreported count. The extended model adds both propensities and the interaction of relative tolerance with centered duration. The criterion requires a reduction of at least 30% and a 95% creator bootstrap interval excluding zero. Differences use percentage points (pp). CI denotes the confidence interval.')
+    publish(12,'Viewer characteristics and matching by video duration',panels,limit+gnotes+f'Viewer propensities use random exposures. Relative tolerance is the difference in stay rates above versus at or below {f(r["median"])} s, requiring at least ten exposures on each side. Baseline stay rate uses all random exposures per viewer. A dash denotes an unreported count. The extended model adds both propensities and the interaction of relative tolerance with centered duration. The criterion requires a reduction of at least 30% and a 95% creator bootstrap interval excluding zero. Differences use percentage points (pp). CI denotes the confidence interval.')
 
 def fixed_effects():
     directory=root/'fixed_effects'/'results'
@@ -282,5 +282,5 @@ if __name__=='__main__':
     six()
     seven()
     eight()
-    supplementary()
+    viewer_matching()
     fixed_effects()

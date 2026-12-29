@@ -1,0 +1,15 @@
+﻿Outcome,Exposure,G1,G2,G3,G4,G5,G6,G7,G8,G9,G10,Pattern,Rise p,Fall p
+Stay rate (%),Random,19.7,19.1,18.7,18.7,19.6,17.8,19.1,17.6,16.6,16.0,Fall only,1.000,0.002
+Stay rate (%),Algorithmic,42.6,44.9,49.0,48.4,51.9,52.5,51.2,49.5,48.2,45.6,Rise then fall,<0.001,<0.001
+Long view (%),Random,11.9,8.7,9.5,9.1,10.1,8.4,8.8,8.3,7.3,6.8,Fall only,1.000,<0.001
+Long view (%),Algorithmic,30.4,27.6,33.3,33.8,36.8,38.0,36.5,35.3,33.0,30.6,Rise then fall,<0.001,<0.001
+Watch time (s),Random,5.00,5.41,6.07,6.69,7.81,7.48,7.79,7.34,6.84,6.63,Rise only,<0.001,0.066
+Watch time (s),Algorithmic,10.09,11.68,15.07,18.68,23.92,28.35,31.33,35.31,37.88,36.74,Rise only,<0.001,1.000
+Completion (%),Random,10.4,7.0,5.2,3.2,2.5,2.1,1.4,1.1,0.6,0.4,Fall only,1.000,<0.001
+Completion (%),Algorithmic,26.3,21.9,20.1,14.8,12.8,11.8,9.0,7.5,5.8,3.4,Fall only,1.000,<0.001
+Like (%),Random,0.65,0.50,0.63,0.50,0.54,0.35,0.40,0.37,0.50,0.30,Inconclusive,1.000,0.582
+Like (%),Algorithmic,3.91,3.00,2.78,2.07,2.12,2.14,1.85,2.10,1.79,1.58,Fall only,1.000,<0.001
+Any interaction (%),Random,0.69,0.58,0.73,0.61,0.69,0.42,0.50,0.44,0.59,0.37,Inconclusive,1.000,0.372
+Any interaction (%),Algorithmic,4.48,3.49,3.23,2.46,2.54,2.58,2.22,2.45,2.24,2.01,Fall only,1.000,<0.001
+,,,,,,,,,,,,,,
+Notes,"G1 to G10 denote duration groups 1 to 10, which start at approximately 8, 15, 25, 41, 63, 81, 100, 129, 169 and 232 s, respectively. Estimates use the full set of controls. Stay rate uses unadjusted p-values and the original classification. All other classifications and p-values use the Holm correction. Watch time is in seconds. Like and any interaction are percentages with two decimals. Other percentages use one decimal.",,,,,,,,,,,,,

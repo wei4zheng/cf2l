@@ -34,7 +34,7 @@ All,Adding viewer propensities,51.5,54.2,53.6,55.2,57.5,56.8,55.2,53.7,51.5,49.9
 ,,,,,,,,,,,
 (e) Change in the group 6 minus group 1 contrast,,,,,,,,,,,
 Per video,Baseline (pp),Adjusted (pp),Reduction (pp),Reduction (%),95% CI (pp),Assessment,,,,,
-Up to 20,10.58,9.57,1.01,9.5,"[-0.08, 2.15]",Supplementary,,,,,
+Up to 20,10.58,9.57,1.01,9.5,"[-0.08, 2.15]",Additional check,,,,,
 All,7.25,5.31,1.94,26.7,"[0.37, 3.69]",Criterion unmet,,,,,
 ,,,,,,,,,,,
 Notes,"“Up to 20” retains at most 20 exposures per video. G1 to G10 denote duration groups 1 to 10, which start at approximately 8, 15, 25, 41, 63, 81, 100, 129, 169 and 232 s, respectively. Viewer propensities use random exposures. Relative tolerance is the difference in stay rates above versus at or below 80.82 s, requiring at least ten exposures on each side. Baseline stay rate uses all random exposures per viewer. A dash denotes an unreported count. The extended model adds both propensities and the interaction of relative tolerance with centered duration. The criterion requires a reduction of at least 30% and a 95% creator bootstrap interval excluding zero. Differences use percentage points (pp). CI denotes the confidence interval.",,,,,,,,,,

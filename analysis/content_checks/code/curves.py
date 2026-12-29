@@ -1,7 +1,7 @@
 import sys
 from pathlib import Path
 if __name__ == "__main__" and "--help" in sys.argv:
-    print("Usage: python curves.py    Compute the weighted and unweighted intervals for Figure 2.")
+    print("Usage: python curves.py    Compute the weighted and unweighted intervals for Figure D1.")
     raise SystemExit(0)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import json, pickle

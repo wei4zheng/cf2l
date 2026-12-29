@@ -1,6 +1,6 @@
 import sys
 if __name__ == '__main__' and '--help' in sys.argv:
-    print('Usage: python analysis/measures/code/describe.py Summarize the main and video samples for Table 1.')
+    print('Usage: python analysis/measures/code/describe.py Summarize the main and video samples for Table D1.')
     sys.exit(0)
 # Column keys in the local KuaiRand files.
 CREATOR_KEY = 'author_id'
@@ -28,7 +28,7 @@ def describe():
                 mean_per_video=frequency.mean(),median_per_video=frequency.median(),
                 videos=d[VIDEO_KEY].nunique(), creators=d[CREATOR_KEY].nunique(),
                 means=[get(key+'O'+str(i)).mean() for i in range(1,10)])
-    # Agreement of the long-view indicator with a playing time of 18 seconds or the full length (Supplement S1).
+    # Agreement of the long-view indicator with a playing time of 18 seconds or the full length.
     out['long_view_rule'] = {}
     for key in ('Sall','Rall'):
         d=frame(key)
