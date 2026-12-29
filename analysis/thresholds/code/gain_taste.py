@@ -2,7 +2,7 @@ import sys, json, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 if "--help" in sys.argv or "-h" in sys.argv:
-    print("Usage: python analysis/thresholds/code/gain_taste.py    Estimate matching gain, taste fit and random trends.")
+    print("Usage: python analysis/thresholds/code/gain_taste.py    Estimate recommendation gain, taste fit and random trends.")
     raise SystemExit(0)
 (ROOT / "results").mkdir(exist_ok=True)
 code = ROOT.parent / "content_checks/code"

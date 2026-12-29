@@ -13,7 +13,7 @@ G10,53,71,26.5 (3.1),-1.79 (0.14),
 G5–G7 minus G1,—,—,-39.9 (5.7),-0.10 (0.17),
 G5–G7 minus G10,—,—,11.8 (3.8),-0.84 (0.17),
 ,,,,,
-(b) Differences in the matching gain with controls for timing (percentage points),,,,,
+(b) Differences in the recommendation gain with controls for timing (percentage points),,,,,
 Model,Controls for timing,G6 minus G1,G6 minus G10,Share of the rise removed (%),Share of the decline removed (%)
 1,"None (model of Table D3, common period)",8.97 (1.12),5.27 (1.05),—,—
 2,"Position in session (6 steps), time slot (12), days since upload (2 steps)",8.83 (1.11),5.45 (1.04),—,—

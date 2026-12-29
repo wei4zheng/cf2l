@@ -45,9 +45,9 @@ panels = [
      ["Duration group", "Exposures on working days", "Stay rate on working days (%)",
       "Exposures on non-working days", "Stay rate on non-working days (%)",
       "Coefficient of non-working days relative to G1 (pp)"], groups),
-    ("(c) Matching gain on working and non-working days (percentage points)",
+    ("(c) Recommendation gain on working and non-working days (percentage points)",
      ["Day type", "G6 minus G1", "G6 minus G10"], gains)]
-publish(24, "Staying and matching gain on working and non-working days", panels,
+publish(24, "Staying and recommendation gain on working and non-working days", panels,
     "The sample covers 22 April to 8 May 2022. The seven non-working days were 23 and 30 April and "
     "1, 2, 3, 4 and 8 May. The weekend dates 24 April and 7 May were official working days. "
     "G1 to G10 are the duration groups in Section 4.2. Long videos are in G8 to G10 (about 129 s or longer). "
@@ -58,5 +58,5 @@ publish(24, "Staying and matching gain on working and non-working days", panels,
     "The regression coefficient is for the interaction of long videos with non-working days. "
     "Panel (b) reports unadjusted stay rates under random exposure and interaction coefficients relative to G1, "
     "with standard errors clustered by date in parentheses. Panel (c) uses interactions in Model 3 to estimate "
-    "matching gains separately for working and non-working days. The difference is non-working minus working days. "
+    "recommendation gains separately for working and non-working days. The difference is non-working minus working days. "
     "Standard errors in parentheses are clustered by creator. pp denotes percentage points.")

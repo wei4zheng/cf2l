@@ -29,7 +29,7 @@ Replication,Algorithmic,Stay rate,Viewer,Linear,300000,<0.001,Inverted U,88.72
 Replication,Algorithmic,Stay rate,Creator,Cross-validated,300000,<0.001,Inverted U,84.17
 Replication,Algorithmic,Stay rate,Creator,Linear,300000,<0.001,Inverted U,86.23
 ,,,,,,,,
-(b) Matching gain (video level),,,,,,,,
+(b) Recommendation gain (video level),,,,,,,,
 Sample,Outcome,Method,Videos,Creators,Combined p,Result,Median breakpoint (s),Breakpoint range (s)
 All videos,Difference in stay rates,Cross-validated,5465,4871,0.016,Inverted U,66.05,"[51.76, 179.01]"
 All videos,Difference in stay rates,Linear,5465,4871,0.019,Inverted U,66.77,"[51.76, 173.26]"

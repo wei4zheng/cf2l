@@ -1,8 +1,8 @@
-"""Build taste fit and estimate full-period matching gains."""
+"""Build taste fit and estimate full-period recommendation gains."""
 import sys
 from pathlib import Path
 if __name__ == "__main__" and Path(__file__).name == 'ap.py' and ('--help' in sys.argv or '-h' in sys.argv):
-    print('Build taste fit and estimate full-period matching gains.\nUsage: python ap.py gate | prep | run [--smoke]')
+    print('Build taste fit and estimate full-period recommendation gains.\nUsage: python ap.py gate | prep | run [--smoke]')
     raise SystemExit(0)
 _module = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(_module.parents[1])]

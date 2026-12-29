@@ -51,7 +51,7 @@ for t, name in labels.items():
                           for r in record[key]["one"]["tests"] for v in (est(r), pv(r["holm"])))])
 shape_head = ["Threshold", "Random, up to 20", "Random, all", "Algorithmic, up to 20", "Algorithmic, all"]
 panels = [
-    ("(a) Matching gain (percentage points)",
+    ("(a) Recommendation gain (percentage points)",
      ["Threshold", "Per video", "G6 minus G1", "t", "G6 minus G10", "t", "Exposures", "Videos"], gain),
     ("(b) Shape of the curves with the full set of controls", shape_head, curves(FULL)),
     ("(c) Shape of the curves with viewer fixed effects", shape_head, curves(FE)),

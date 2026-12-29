@@ -82,10 +82,10 @@ t1 = grids("TableD1")[1]
 exp = lambda col: [pick(t1, col, "Random", "Up to 20"), pick(t1, col, "Algorithmic", "Up to 20")]
 
 table("Table 1", grid(["Measure", "Definition", "Random exposure", "Algorithmic exposure"], [
-    ["Stay rate (%)", "Exposures that the platform’s indicator marks as watched for more than 7 s"] + exp("Stay rate (%)"),
-    ["Long view (%)", "Exposures watched for at least 18 s, or to the end of a shorter video"] + exp("Long view (%)"),
+    ["Stay rate (%)", "Exposures in which the viewer watched for more than 7 s, as marked by the platform’s indicator"] + exp("Stay rate (%)"),
+    ["Long view (%)", "Exposures in which the viewer watched for at least 18 s, or to the end of a shorter video"] + exp("Long view (%)"),
     ["Watch time (s)", "Average playing time per exposure, capped at the 99th percentile"] + exp("Watch time (s)"),
-    ["Completion (%)", "Exposures watched to the end of the video"] + exp("Completion (%)"),
+    ["Completion (%)", "Exposures in which the viewer watched to the end of the video"] + exp("Completion (%)"),
     ["Like (%)", "Exposures in which the viewer liked the video"] + exp("Like (%)"),
     ["Exposures", "At most 20 per video under each type of exposure"] + [f"{int(x):,}" for x in exp("Exposures")],
     ["Videos", "The same videos under both types of exposure", main_n, main_n]]),
@@ -117,8 +117,8 @@ rows += [["Intermediate minus shortest", "—", "—", pick(t3, gain, "G6 minus 
          ["Exposures", R["n"], S["n"], f"{gain_sample['N']:,}", f"{fit_sample['n']:,}"], ["Videos", main_n, main_n, str(gain_sample["videos"]), str(fit_sample["videos"])]]
 assert (R["shape"], S["shape"]) == ("Decline", "Inverted U")
 table("Table 2", grid(["Video duration (s)", "Model 1: stay rate, random exposure (%)", "Model 2: stay rate, algorithmic exposure (%)",
-                     "Model 3: matching gain relative to 8–15 s (pp)", "Model 4: stay rate at best minus poorest taste fit (pp)"], rows),
-      "Notes: Models 1 and 2 report stay rates adjusted for the control variables, with at most 20 exposures per video. Model 3 reports the matching "
+                     "Model 3: recommendation gain relative to 8–15 s (pp)", "Model 4: stay rate at best minus poorest taste fit (pp)"], rows),
+      "Notes: Models 1 and 2 report stay rates adjusted for the control variables, with at most 20 exposures per video. Model 3 reports the recommendation "
       "gain relative to the shortest videos (Equation (1)), and Model 4 the difference in the stay rate between the best and the poorest taste fit "
       "under random exposure. Models 3 and 4 include viewer and video fixed effects. Standard errors are in parentheses; those of Models 1 and 2 refer to the adjusted stay rate of each group. pp denotes percentage "
       "points. For Models 3 and 4, the intermediate duration is 81–100 s and the mean of the three groups from 63 to 129 s, respectively, and the "

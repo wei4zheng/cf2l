@@ -96,14 +96,14 @@ def segments():
              "Video controls include upload type, music type, portrait orientation and frame pixel count.")
     write_table(4, 'Two-segment tests of an inverted U',
                 [('(a) Exposure level', original[0], original[1:-2]),
-                 ('(b) Matching gain (video level)', header, rows)], note)
+                 ('(b) Recommendation gain (video level)', header, rows)], note)
 
 def verify_segments():
     raw = read_csv(out/'TableD4.csv')
     src = exposure_panel()[:-2]
     assert raw[0][0]=='(a) Exposure level' and raw[1:1+len(src)] == src
     start = len(src)+2
-    assert raw[start][0]=='(b) Matching gain (video level)'
+    assert raw[start][0]=='(b) Recommendation gain (video level)'
     assert raw[start+1] == 'Sample|Outcome|Method|Videos|Creators|Combined p|Result|Median breakpoint (s)|Breakpoint range (s)'.split('|')
     data = json.loads(gain_source.read_bytes())
     rows = raw[start+2:-2]
@@ -178,11 +178,11 @@ def gains(no, b, c):
                 "value from the algorithmic value. The rate ratio divides the algorithmic rate by the random rate. "
                 "These group levels need not equal the fixed-effects estimates relative to G1. "
                 f"Confidence intervals (CIs) use {g['reps']:,} bootstrap samples drawn by creator.")
-        publish(no,'Matching gain in the stay rate by duration group',header,rows,note)
+        publish(no,'Recommendation gain in the stay rate by duration group',header,rows,note)
     else:
         header = ['Duration group']+[name+', '+mode+' (pp)' for name in ('Long view','Profile visit','Like')
                                      for mode in ('all exposures','up to 20 per video')]
-        publish(no,'Matching gain for other engagement measures',header,rows,common(b))
+        publish(no,'Recommendation gain for other engagement measures',header,rows,common(b))
 
 
 checks=json.loads((root/'content_checks/results/results.json').read_bytes())
@@ -248,7 +248,7 @@ def consumption(b,d):
                      *(rows[2][4:] if ref==1 else [dash]*3)])
     rows.append(['Overall gain (all durations)',*[value(select(overall,C1=flag,Y=y,item='algorithm')) for flag,y in cols]])
     notes = ["Each duration group combines two adjacent groups. Bounds are rounded to the nearest second. "
-             "Group coefficients measure matching gain relative to Group 1 in percentage points (pp), "
+             "Group coefficients measure recommendation gain relative to Group 1 in percentage points (pp), "
              "with standard errors in parentheses. Overall gains come from separate models for each video type."]
     for flag,label in [(1,'consumption-related'),(0,'other')]:
         r = select(sample,C1=flag,S=0)
@@ -276,7 +276,7 @@ def consumption(b,d):
                   "with 95% confidence intervals were "+gaps[0]+", "+gaps[1]+", and "+gaps[2]+".",
                   "The pooled model estimates these contrasts directly, so subtracting the separate estimates in the "
                   "last row gives different values. Dashes indicate unavailable contrasts."])
-    publish(7,'Matching gain in consumption-related and other videos',header,rows,' '.join(notes))
+    publish(7,'Recommendation gain in consumption-related and other videos',header,rows,' '.join(notes))
 
 
 def verify():
@@ -612,7 +612,7 @@ rows_b=[
 title = 'Taste fit measured from first-level and from second-level topic categories'
 panels = [('(a) Taste fit and staying under random exposure, by duration group', header_a, rows_a),
           ('(b) Contrasts for the two measures on the same 13,700 viewers', header_b, rows_b),
-          ('(c) Share of the difference in the matching gain accounted for (%)', header_c, rows_c)]
+          ('(c) Share of the difference in the recommendation gain accounted for (%)', header_c, rows_c)]
 width = max(len(h) for _, h, _ in panels)
 text, lines = [f'# Table D16. {title}', ''], []
 for label, header, rows in panels:
@@ -758,9 +758,9 @@ flat = {c for r in table3 for c in r}
 assert {rows_b[0][2], rows_b[0][3]} <= flat, 'model 1 vs Table D3 mismatch'
 
 
-title = 'Matching gain in the stay rate with controls for the timing of exposures'
+title = 'Recommendation gain in the stay rate with controls for the timing of exposures'
 panels = [('(a) Timing of algorithmic relative to random exposures', header_a, rows_a),
-          ('(b) Differences in the matching gain with controls for timing (percentage points)', header_b, rows_b)]
+          ('(b) Differences in the recommendation gain with controls for timing (percentage points)', header_b, rows_b)]
 width = max(len(h) for _, h, _ in panels)
 text, lines, grid = [f'# Table D17. {title}', ''], [], []
 for label, header, rows in panels:
@@ -804,7 +804,7 @@ for n, t in enumerate(("Share of the rise removed (%)", "Share of the decline re
                        if "removed_share" in R[c] else DASH for c in cols])
 body += [["Categories"] + [count(R[c]["categories"]) if "categories" in R[c] else DASH for c in cols]]
 body += [[t] + [count(R[c][k]) for c in cols] for t, k in [("Exposures", "N"), ("Videos", "videos"), ("Creators", "creators")]]
-part_a = ("## (a) Matching gain with adjustment for topics, relative to duration group 1 (percentage points)\n\n".strip("# \n"),head,body)
+part_a = ("## (a) Recommendation gain with adjustment for topics, relative to duration group 1 (percentage points)\n\n".strip("# \n"),head,body)
 head = ["Measure of staying", "Adjustment for topics", "Per video", "G6 minus G1", "t", "t, two-way", "G6 minus G10", "t",
         "t, two-way", "Exposures"]
 body = []
@@ -819,5 +819,5 @@ for label, topic, per, key in [("Platform's indicator", "None", "All", "base"), 
 part_b = ("## (b) Two measures of staying and two ways of clustering\n\n".strip("# \n"),head,body)
 body = [[t, est(q["diff"], q["se"]), ci(q["ci"]), pval(q["p2"])] for t, q in
         zip(["G6 minus G5", "G6 minus G7", "Mean of G5–G7 minus G1", "Mean of G5–G7 minus G10"], R["F"]["one"]["tests"], strict=True)]
-part_c = ('(c) Duration groups around the peak of the matching gain', ['Contrast','Difference (pp)','95% CI','p (two-sided)'],body)
-publish_panels(15,'Checks on matching gain',[part_a,part_b,part_c],'G1 to G10 denote duration groups 1 to 10, defined as in Table D3. All models are versions of Model 3 (Equation (1)), with viewer and video fixed effects, for the exposures from 22 April to 8 May 2022. Standard errors in parentheses are clustered by creator. Differences are in percentage points (pp). Panel (a): the adjustment adds interactions of the indicator for algorithmic exposure with the topic categories of the videos, where missing values count as a category. The other attributes are upload type, format, resolution, type of music and number of hashtags in the title, which was set to the median for 59 videos without a title. The last two columns use the videos of the 16 first-level categories with at least five videos in each of duration groups 1, 6 and 10. The share removed is one minus the ratio of the difference to that without adjustment for the same videos, with 95% intervals in brackets from the delta method, clustered by creator. Panel (b): “Up to 20” retains at most 20 exposures per video. The recorded playing time counts an exposure as a stay when it exceeds 7 s. Two-way clustering is by viewer and creator. Panel (c) uses Model 3 (Equation (1)) with all exposures; the p-values are not adjusted for multiple comparisons. CI denotes the confidence interval. Dashes indicate statistics that do not apply or were not computed.')
+part_c = ('(c) Duration groups around the peak of the recommendation gain', ['Contrast','Difference (pp)','95% CI','p (two-sided)'],body)
+publish_panels(15,'Checks on recommendation gain',[part_a,part_b,part_c],'G1 to G10 denote duration groups 1 to 10, defined as in Table D3. All models are versions of Model 3 (Equation (1)), with viewer and video fixed effects, for the exposures from 22 April to 8 May 2022. Standard errors in parentheses are clustered by creator. Differences are in percentage points (pp). Panel (a): the adjustment adds interactions of the indicator for algorithmic exposure with the topic categories of the videos, where missing values count as a category. The other attributes are upload type, format, resolution, type of music and number of hashtags in the title, which was set to the median for 59 videos without a title. The last two columns use the videos of the 16 first-level categories with at least five videos in each of duration groups 1, 6 and 10. The share removed is one minus the ratio of the difference to that without adjustment for the same videos, with 95% intervals in brackets from the delta method, clustered by creator. Panel (b): “Up to 20” retains at most 20 exposures per video. The recorded playing time counts an exposure as a stay when it exceeds 7 s. Two-way clustering is by viewer and creator. Panel (c) uses Model 3 (Equation (1)) with all exposures; the p-values are not adjusted for multiple comparisons. CI denotes the confidence interval. Dashes indicate statistics that do not apply or were not computed.')

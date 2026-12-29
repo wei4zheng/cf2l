@@ -94,7 +94,7 @@ curve(b, beta, se, INK)
 b.set_ylim(-2, 12.6)
 b.set_yticks(range(-2, 13, 2))
 b.set_yticklabels([str(v).replace("-", "\u2212") for v in range(-2, 13, 2)])
-b.set_ylabel("Matching gain relative to\nthe shortest videos (pp)", linespacing=1.15)
+b.set_ylabel("Recommendation gain relative to\nthe shortest videos (pp)", linespacing=1.15)
 fig.subplots_adjust(left=0.083, right=0.985, bottom=0.17, top=0.915, wspace=0.34)
 for ax, s in ((a, "(a)"), (b, "(b)")):
     ax.text(0, 1.035, s, transform=ax.transAxes, ha="left", va="bottom")

@@ -1,8 +1,8 @@
 ﻿Measure,Definition,Random exposure,Algorithmic exposure
-Stay rate (%),Exposures that the platform’s indicator marks as watched for more than 7 s,18.3,48.3
-Long view (%),"Exposures watched for at least 18 s, or to the end of a shorter video",8.9,33.5
+Stay rate (%),"Exposures in which the viewer watched for more than 7 s, as marked by the platform’s indicator",18.3,48.3
+Long view (%),"Exposures in which the viewer watched for at least 18 s, or to the end of a shorter video",8.9,33.5
 Watch time (s),"Average playing time per exposure, capped at the 99th percentile",6.71,24.65
-Completion (%),Exposures watched to the end of the video,3.4,13.5
+Completion (%),Exposures in which the viewer watched to the end of the video,3.4,13.5
 Like (%),Exposures in which the viewer liked the video,0.48,2.35
 Exposures,At most 20 per video under each type of exposure,"134,529","104,159"
 Videos,The same videos under both types of exposure,6786,6786

@@ -32,7 +32,7 @@ mpl.rcParams.update({'font.family':font,'font.size':9,'mathtext.fontset':'custom
     'xtick.major.size':2.6,'ytick.major.size':2.6,'xtick.major.width':.6,
     'ytick.major.width':.6,'xtick.major.pad':3,'ytick.major.pad':3,
     'legend.frameon':False,'pdf.fonttype':42,'axes.unicode_minus':True})
-gain = 'Matching gain relative to\ngroup 1 (percentage points)'
+gain = 'Recommendation gain relative to\ngroup 1 (percentage points)'
 root = out.parents[1] / 'analysis'
 paths = ('gain/results', 'gain/results2', 'scales/results', 'topics/results')
 A,B,C,D = [json.loads((root/p/'results.json').read_bytes()) for p in paths]

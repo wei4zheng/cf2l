@@ -1,8 +1,8 @@
-# An Algorithm-Dependent Sweet Spot: The Inverted U-Shaped Relationship Between Short-Video Duration and the Matching Gain from Recommendation
+# The Sweet Spot Under Algorithmic Recommendation: The Inverted U-Shaped Relationship Between Short-Video Duration and Viewer Retention
 
 Programs, stored results, tables and figures for the paper with this title.
 
-The paper asks at which length short videos gain most from being recommended. It uses KuaiRand, a public data set in which the same videos were shown both to viewers chosen by a recommendation algorithm and to viewers chosen at random. The matching gain of a video is the difference between the two in the share of viewers who stay. The programs estimate how staying and the matching gain vary with the duration of the video.
+The paper asks whether the length at which short videos keep the most viewers depends on how the audience is selected. It uses KuaiRand, a public data set in which the same videos were shown both to viewers chosen by a recommendation algorithm and to viewers chosen at random. The recommendation gain of a video is its stay rate among viewers chosen by the algorithm minus its stay rate among viewers chosen at random. The programs estimate how staying and the recommendation gain vary with the duration of the video.
 
 ## Contents
 

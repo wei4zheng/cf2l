@@ -31,7 +31,7 @@ Logit coefficient,Finer measure,All videos,-0.008 (0.051),0.561,0.086 (0.053),0.
 Average marginal effect (pp),First measure,Videos of the pool,1.91 (0.59),<0.001,2.78 (0.58),<0.001,
 Average marginal effect (pp),Finer measure,All videos,0.27 (0.63),0.334,3.15 (0.59),<0.001,
 ,,,,,,,
-(c) Share of the difference in the matching gain accounted for (%),,,,,,,
+(c) Share of the difference in the recommendation gain accounted for (%),,,,,,,
 Measure,Estimate,Group 6 minus group 1,Group 6 minus group 10,,,,
 First measure,Product of coefficient and difference in means,"5.3 [0.5, 9.5]","10.4 [2.9, 18.1]",,,,
 First measure,"Within the model of the gain, linear","4.3 [0.3, 9.1]","12.9 [5.2, 25.0]",,,,
