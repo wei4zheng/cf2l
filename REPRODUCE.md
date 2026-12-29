@@ -6,7 +6,22 @@ Run all commands from the root of the repository, with the environment described
 
 ## 1. Sources for the paper and the detail files
 
-Run the nine commands in README.md in order. The first four build the detail tables. The next two build the paper tables and plots. The last three draw the detail plots. The scripts check selected estimates before writing output. The plots require Palatino Linotype. Section 4.3 describes the shape test for Models 1 and 2. Table 2 also reports matching gain (Model 3, Equation (1)) and taste fit (Model 4). Table 3 covers robustness in Section 5.5. Table 4 and Figure 4 compare videos within creators in the second sample in Section 5.6.
+Run the ten commands in README.md in order. The first five build the detail tables. The next two build the paper tables and plots. The last three draw the detail plots. The scripts check selected estimates before writing output. The plots require Palatino Linotype. Section 4.3 describes the shape test for Models 1 and 2. Table 2 also reports matching gain (Model 3, Equation (1)) and taste fit (Model 4). Table 3 covers robustness in Section 5.5. Table 4 and Figure 4 compare videos within creators in the second sample in Section 5.6.
+
+### Rebuild tables and figures
+
+```sh
+python details/engagement_tables.py
+python details/gain_tables.py
+python details/simulation_table.py
+python details/threshold_table.py
+python details/days_off_table.py
+python paper/tables.py
+python paper/figures.py
+python details/engagement_figures.py
+python details/gain_figures.py
+python details/paired_figures.py
+```
 
 ### Paper
 
@@ -52,6 +67,7 @@ Program and output paths are relative to `details/`. A module name stands for `a
 | Table D21 | Engagement at the long end of the duration range | `engagement_tables.py` | `platform_totals` | `tables/TableD21.csv` |
 | Table D22 | Within-creator comparisons in the video sample | `engagement_tables.py` | `platform_totals` | `tables/TableD22.csv` |
 | Table D23 | Alternative stay thresholds for gain, shape and taste fit | `threshold_table.py` | `thresholds/results/gain_taste.json`, `thresholds/results/shapes.json`, `thresholds/results/viewer_shapes.json` | `tables/TableD23.csv` |
+| Table D24 | Staying and matching gain on working and non-working days | `days_off_table.py` | `days_off/results/main.json`, `days_off/results/rest.json`, `days_off/results/gain.json` | `tables/TableD24.csv` |
 | Figure D1 | Stay rates by exposure and weighting method | `paired_figures.py` | `measures`, `content_checks/results/curves.json` | `figures/FigureD1.png`, `figures/FigureD1.pdf` |
 | Figure D2 | Matching gain, differences, ratios and log odds | `gain_figures.py` | `gain`, `scales`, `D3` | `figures/FigureD2.png`, `figures/FigureD2.pdf` |
 | Figure D3 | Taste fit on probability and log-odds scales | `gain_figures.py` | `gain`, `scales`, `D5` | `figures/FigureD3.png`, `figures/FigureD3.pdf` |
@@ -65,39 +81,49 @@ Program and output paths are relative to `details/`. A module name stands for `a
 
 ### Numbers and comparisons in the text
 
-Paths start under `analysis/`. Array positions start at zero. R denotes random exposure and S algorithmic exposure. This index covers results outside Tables 1–4, approximations in the text and the settings needed to interpret them. Sections 5.1 and 6.1 add no numerical estimates.
+Paths start under `analysis/`. Array positions start at zero. R denotes random exposure and S algorithmic exposure. The index links the findings to the tables, including the calculations behind rounded comparisons. G1 to G10 follow the rows of Table 2 in order of increasing duration. pp denotes percentage points.
 
 | Section | Quantity | File and field |
 |---|---|---|
-| 4.1 | 8 April–8 May 2022, intervention 22 April–8 May | Pure logs `log_standard_4_08_to_4_21_pure.csv`, `log_standard_4_22_to_5_08_pure.csv` and `log_random_4_22_to_5_08_pure.csv`. See `gain/code2/boot.py`, `dates()` (`date`, 20220422–20220508). |
+| 1, 4.1 | 8 April–8 May 2022, intervention 22 April–8 May | Pure logs `log_standard_4_08_to_4_21_pure.csv`, `log_standard_4_22_to_5_08_pure.csv` and `log_random_4_22_to_5_08_pure.csv`. See `gain/code2/boot.py`, `dates()` (`date`, 20220422–20220508). |
 | 4.1 | Main feed, 99% of random exposures before video filters | `replication/results/random_tabs.json`, `tabs["1"]` / `total` = 1,178,025 / 1,186,059. `main_percent` rounds to 99.32%. |
 | 4.1 | Minimum 7 s and trimming at the 1st and 99th percentiles | `kuai/code/run.py`, `basic()` and `logs()`. `measures/results/check.json`, `trim` (seconds). |
 | 4.1 | 6,786 videos by 5,846 creators. About 1.06 million R and 0.98 million S exposures, each reaching over 26,000 viewers. | `replication/results/sample_P.json`, `R.after` and `S.after` (`videos`, `authors`, `n`, `users`). Counts are 1,062,742 and 976,978 exposures for 27,000 and 26,418 viewers. |
-| 4.1, 4.2 | 8–510 s, mean 104.5 s, median 80.8 s. Ten duration groups. | `measures/results/check.json`, `bins` (observed ranges). `measures/results/descriptives.json`, `duration[1]` and `duration[5]`. Table 2 uses `gain/results2/results.json`, `bins`. |
+| 4.1, 4.2 | 8–510 s, mean 104.5 s, median 80.8 s. Ten duration groups with lower bounds of about 8, 15, 25, 41, 63, 81, 100, 129, 169 and 232 s. | `measures/results/check.json`, `bins` (observed ranges). `measures/results/descriptives.json`, `duration[1]` and `duration[5]`. Table 2 uses `gain/results2/results.json`, `bins`. |
 | 4.1 | About 135,000 R and 104,000 S exposures after the cap of 20 per video and type | `replication/results/sample_P.json`, `R.cap.n` = 134,529 and `S.cap.n` = 104,159. |
-| 4.1 | KuaiRand-1K panel of 1,000 viewers. Second sample of about 5.5 million exposures, 2.09 million videos and 680,000 creators. | The panel size describes the source dataset [10]. `replication/results/sample_K.json`, `S.cap` gives `n` = 5,534,319, `videos` = 2,086,913, `authors` = 680,761 and `users` = 991 after selection. The original panel count is not archived here. |
-| 4.2 | Agreement above 98% between the click indicator and playing for more than 7 s | `replication/results/agree_Rall.json` and `replication/results/agree_Sall.json`, minimum of `agree` across groups in each file. |
+| 4.1 | KuaiRand-1K panel of 1,000 viewers. Second sample of about 5.5 million exposures, 2.09 million videos and 680,000 creators. | The panel size describes the source dataset [10]. `replication/results/sample_K.json`, `S.cap` gives `n` = 5,534,319, `videos` = 2,086,913, `authors` = 680,761 and `users` = 991 after selection. Few of these videos had random exposure (compare `R.cap.videos` with `S.cap.videos`). The original panel count is not archived here. |
+| 1, 4.2 | Staying means watching for more than 7 s. Agreement above 98% between the click indicator and playing for more than 7 s | `replication/results/agree_Rall.json` and `replication/results/agree_Sall.json`, minimum of `agree` across groups in each file. |
 | 4.2, 4.3 | Exposure coded R = 0, S = 1. Staying and group membership are binary. | `gain/code2/check.py`, `pdesign()` (`s = i >= n`, `binid`, `Y`). `gain/code2/boot.py`, `dates()` checks `Y` against `is_click` for staying. |
 | 4.2 | First-level taste fit from 8–21 April (two weeks), range 0–1. At least 20 prior exposures leaves 13,700 viewers. | `gain/code/ap.py`, `base`, `N >= 20` and `M[ok]` (percentile ranks). `gain/results/results.json`, `L1.meta.G`. |
 | 4.3 | Common period, 5,465 videos and about 0.86 million R and 0.21 million S exposures | `gain/results2/results.json`, `sample.videos`, `sample.R_both` = 861,598 and `sample.S_both` = 211,807 before singleton removal. |
-| 4.3, 5.5 | 50 random half-splits for Models 1 and 2. One-sided levels of 0.05 for Models 1 and 2 and 0.025 with Holm adjustment for Models 3 and 4. | `measures/results/curve_Rcap_O1.json` and `measures/results/curve_Scap_O1.json`, length of `peaks`. See `kuai/code/run.py` (`shape`) and `gain/code2/models.py` and `gain/code/ap.py` (`holm`). |
-| 5.2, 6.2 | About 18–20% through roughly two minutes under R. Within creators and viewers, lower rates beyond about two minutes. | `measures/results/curve_Rcap_O1.json`, 100 × `mean[0:7]` (17.84–19.68%). Table 4, last column, groups starting at 129 s (D6a, Viewer and creator, G8–G10). |
-| 5.3 | Gain close to its maximum around 60–130 s | D3, fixed effects with all exposures, G5–G7. `gain/results2/results.json`, `bins[4:7]` (63–129 s in Table 2). |
-| 5.4 | Pooled difference of 8.46 pp | `gain/results/results.json`, `L1.pool`. D16a, Pooled, first measure with linear fixed effects. |
+| 4.3 | 50 random half-splits for Models 1 and 2. One-sided levels of 0.05 for Models 1 and 2 and 0.025 with Holm adjustment for Models 3 and 4. | `measures/results/curve_Rcap_O1.json` and `measures/results/curve_Scap_O1.json`, length of `peaks`. See `kuai/code/run.py` (`shape`) and `gain/code2/models.py` and `gain/code/ap.py` (`holm`). |
+| 4.3 | Intermediate groups and clustering | Table 2, Models 1–2 use a peak selected on other creators, Model 3 uses G6 and Model 4 averages G5–G7. Cluster by creator in Models 1–3 and by viewer in Model 4 and Table 4. |
+| 5.1 | Stay rates of 48.3% under S and 18.3% under R. Watch time, completion and likes were also higher under S. | Table 1 and D1b, Up to 20 rows. |
+| Abstract, 1, 5.2, 6, 6.1, 7 | Under S the stay rate rose from 42.63% to 52.51% at 81–100 s and fell to 45.65%. Both p < 0.001. | Table 2, Model 2, G1, G6 and G10 and the two split-sample tests. Figure 2a and D2. |
+| Abstract, 1, 5.2, 6, 6.1, 7 | Under R the rate was about 18–20% through roughly two minutes and lowest for G10 (15.97%). Only the decline was significant (p = 0.002, rise p = 1.000). | Table 2, Model 1. In `measures/results/curve_Rcap_O1.json`, 100 × `mean[0:7]` ranges from 17.84 to 19.68. |
+| 5.3 | The adjusted stay rate was higher under S in all ten groups. The advantage varied with duration. | Compare Models 2 and 1 row by row in Table 2. Model 3 tests differences in gain in the common period. |
+| Abstract, 1, 5.3, 6.2, 7 | The matching gain rose to G6 and then fell. G6 exceeded G1 by 8.97 pp and G10 by 5.27 pp (both p < 0.001). | Table 2, Model 3, Figure 2b and D3, Fixed effects, all exposures. |
+| 5.3 | Broad peak around one to two minutes. Adjacent groups were within about 1.3 pp and the next groups about 3 pp below the maximum. | Table 2, Model 3 and D3. Subtract G5 and G7 from G6 (0.65 and 1.33 pp), then G4 and G8 (2.97 and 2.95 pp), using the printed estimates. |
+| 5.3 | The ratio of the two stay rates was highest for G6 (2.41, against 1.80 for G1 and 2.16 for G10) | `content_checks/results/results.json`, `D.a[i] / D.r[i]` at i = 0, 5, 9 (D3, Rate ratio). In the common period, weight videos by the harmonic mean of their two exposure counts. D3 uses half that mean, which gives identical weighted rates. These ratios use the common-period rates, separate from Models 1 and 2. |
+| 5.4 | Best versus poorest fit under R gave 8.46 pp overall. The largest single estimate was 10.50 pp at 41–63 s. | `gain/results/results.json`, `L1.pool`, D16a, Pooled, first linear measure. Table 2, Model 4, G4 and Figure 3. |
+| Abstract, 1, 5.4, 5.5, 6.1 | The taste-fit advantage at 63–129 s exceeded that at the short end by 1.47 pp (p = 0.007) and at the long end by 3.00 pp (p < 0.001). | Table 2, Model 4 and D5, linear fixed effects. Compare the mean for G5–G7 with G1 and G10. |
 | 5.4 | Mean fit about 0.50 under R and 0.65–0.70 under S | `gain/results2/results.json`, `L2.R` and `L2.S` across the ten groups. The S endpoints round to two decimals. |
-| 5.4 | About 5% of the rise in gain | `gain/results2/results.json`, `L3.common_period.pct[0]`. D16c, first measure, product of coefficient and difference in means, G6 minus G1. |
-| 5.5 | Stay-rate ratios of 1.80, 2.41 and 2.16 for G1, G6 and G10 | `content_checks/results/results.json`, `D.a[i] / D.r[i]` at i = 0, 5, 9 (D3, Rate ratio). In the common period, weight videos by the harmonic mean of their two exposure counts. D3 uses half that mean, which gives identical weighted rates. These ratios use the common-period rates, separate from Models 1 and 2. |
-| 5.5 | Model 3 retains the inverted U with two-way clustering by viewer and creator | `content_checks/results/results.json`, `base.two.tests[0]` and `[1]` (`diff`, `se`, `p`), `base.two.passed` (D15b). |
-| 5.5 | Split-sample two-segment test, p = 0.016 | `gain_two_segment/results/results.json`, `tests[0].p` and `verdict` for `common_period`, `Y1`, `cv` (D4b). |
-| 5.5 | H1, decline only at every threshold under R. A rise appears at 10 s with viewer fixed effects. | `thresholds/results/shapes.json`, `Rcap` → each threshold → `shape`. `thresholds/results/viewer_shapes.json`, `PR_cap_10.shape` and `PR_cap_10.p_rise`. |
-| 5.5 | H3, long-end comparison significant throughout. Short-end p = 0.034 at 5 s and p = 0.091 without fixed effects. | `thresholds/results/gain_taste.json`, each threshold → `taste.one.tests[1].holm` (long), `["5"].taste.one.tests[0].holm` (short). `scales/results/results.json`, `LP.tests.holm[0]` (short) and `[1]` (long). |
-| 5.5 | Finer fit from second-level topics, 8–21 April. Linear viewer and video fixed effects, 63–129 s versus longest 3.29 pp (p < 0.001), versus shortest 1.52 pp (p = 0.001). | `fine_taste/code/ay.py`, `logs` (27K, tab 1). `fine_taste/results/results.json`, `unrestricted_M2.L1.pair[1]` and `[0]`, fields `diff` and `holm` (D16a, finer linear measure). |
-| 5.5 | Finer logit, short-end comparison insignificant and long-end result depends on specification | D16a, Finer measure: logit coefficient, Holm rows after G5–G7 minus G1 and G10. D16b, Logit coefficient, Finer measure, both history samples. |
-| 5.5 | About 14% of the rise in gain with finer fit | `fine_taste/results/results.json`, `unrestricted_M2.L3.pct[0]`. D16c, finer measure, product of coefficient and difference in means, G6 minus G1. |
-| 5.5 | Pooled gains of 25.4 and 29.6 pp for consumption-related and other videos | `topics/results/results.json`, `tables[6].rows` with `Y = Y1`, `item` = `consumption` and `other`, field `coefficient`. D7 reports separate fits. |
+| 5.4, 6.3 | Better fit would account for about 5% of the rise in gain from G1 to G6. | D16c, first measure, product of coefficient and difference in means, G6 minus G1. See `gain/results2/results.json`, `L3.common_period.pct[0]`. |
+| 4.3, 5.5 | The inverted U remained with the mean of G5–G7, other stay thresholds, a cap on exposures or timing controls. | Table 3. See `content_checks/results/results.json`, `F.one.tests[2:4]` for the mean, D23a for thresholds, D3 for the cap and D17b for timing. |
+| 5.5, 6.3 | Allowing gain to vary by topic and other video features reduced the rise, which remained significant. | Table 3, Content of the videos, and D15a, G6 minus G1. |
+| 5.5 | The inverted U remained significant with clustering by viewer and creator and in the split-sample two-segment test with machine-learning adjustment (p = 0.016). | D15b, both two-way t statistics for the platform indicator with all exposures and no topic adjustment. D4b, All videos, Difference in stay rates, Cross-validated (`gain_two_segment/results/results.json`, common period, Y1, cv). |
+| 5.5 | H1 showed stronger evidence at the long end. Model 1 showed only a decline at every threshold. With viewer fixed effects the shape varied and a rise appeared at 10 s. | D23b and D23c, Random, up to 20. Compare the rise and fall p-values across thresholds. |
+| 5.5 | H3 held at the long end at every threshold. The short-end comparison missed the 0.025 level at 5 s (p = 0.034) and without fixed effects (p = 0.091). | D23d, first measure, both contrasts. D5, “Linear, same controls as logit model (pp)”, Holm-adjusted p immediately below G5–G7 minus G1 (`scales/results/results.json`, `LP.tests.holm[0]`). |
+| 5.5, 6.3 | The finer measure supported H3 with linear fixed effects and would account for about 14% of the rise in gain. | `fine_taste/code/ay.py` uses second-level topics and all earlier main-feed videos. D16a, finer linear measure, both contrasts. D16c, finer measure, product of coefficient and difference in means, G6 minus G1. |
+| 5.5 | With finer fit the short-end comparison was insignificant at lower thresholds and in logit models. The long-end logit result varied by specification. | D23d, finer measure at 3 and 5 s. D16a and D16b, finer logit coefficients and Holm-adjusted p-values for both contrasts across samples and history definitions. |
+| 5.5, 6.2 | Consumption-related videos had their highest gain at intermediate durations but a lower overall gain than other videos. | Table 3 and D7, stay rate columns, Group 3 versus Groups 1 and 5 and Overall gain (all durations). |
+| 5.5, 6.1 | Gains for long views and profile visits showed an inverted U. The gain for likes was highest for the shortest videos. | Table 3, Other outcomes, and D8, all exposures, comparing G1–G10 for each outcome. |
 | 5.6 | About 205,000 of 680,000 creators span duration groups | `fixed_effects/results/K2_cap_O1.json`, `meta.cross_authors` = 204,577 among `meta.authors` = 370,188 retained creators. The full count is `replication/results/sample_K.json`, `S.cap.authors` = 680,761. |
-| 6.3 | No significant reduction in the long-video disadvantage on non-working days | `days_off/results/main.json`, `daytime` and `evening`, and `days_off/results/rest.json`, `all_day`. Read `beta` and `p_perm` in each. |
+| 5.6 | In the second sample the peak was at 63–81 s without fixed effects. Highest minus shortest was 6.32, 4.15, 2.94 and 0.54 pp with neither, viewer, creator and both effects, respectively. | Table 4 and D6a, highest group in each column. Figure 4 compares the first and last specifications. |
+| Abstract, 1, 5.6, 6, 6.2, 7 | With both effects the rise was no longer significant (p = 0.261) and rates were lower beyond about two minutes. The decline was significant in all four models (p < 0.001). | Table 4, split-sample rise and decline tests and G8–G10 in the last column. D6a. |
+| 6.3 | Under random exposure the disadvantage of long videos was not significantly smaller on non-working days. | Table D24, panel (a). Compare `stat` and its one-sided `p_perm` for `daytime` and `evening` in `days_off/results/main.json` and `all_day` in `days_off/results/rest.json`. The regression coefficient is `beta`. |
 | 6.3 | No inverted U in algorithmic clicks in the three other scenarios | `replication/results/tab0_S_cap_O1.json`, `tab2_S_cap_O1.json` and `tab4_S_cap_O1.json` in the same directory, `test.shape` and `test.hit` (D13d). |
+| 6.3 | Few advertisements were available for a separate duration analysis in the main sample. | D18e–f, advertising videos in the main feed in Pure, split into two duration groups. |
 
 The keys of `content_checks/results/results.json` have these meanings.
 
@@ -234,7 +260,7 @@ python simulations/summarize.py
 
 The paper uses the split-sample two-segment test only in Section 5.5. It does not report this simulation study. These programs need no data. The last one writes `simulations/results/counts.csv`. For a short trial, add `--only A_G2_0000` to the first command.
 
-After the runs, run the nine table and figure commands in README.md in order. They compare several values with the published ones and stop if a result has changed.
+After the runs, run the ten table and figure commands in README.md in order. They compare several values with the published ones and stop if a result has changed.
 
 ## 3. What has been checked
 
@@ -242,7 +268,7 @@ The earlier analyses were run before the programs were arranged in their present
 
 For this revision, all four paper tables were regenerated from stored results. Every cell and each note matched the corresponding manuscript table exactly. The main-feed share was recomputed from the raw random log. No estimates changed.
 
-Before this revision, a clean copy regenerated 23 detail tables and ten detail figures, plus four paper tables and three paper figures. All 53 generated files matched byte for byte. The data plots agree pixel for pixel and the finished diagram was copied unchanged. The random capped shape test was repeated from cached data for the platform indicator and the 5 s threshold. Both matched the stored results exactly.
+A clean copy regenerated 28 CSV tables (24 detail and four paper tables) and 13 data figures (ten detail and three paper figures), each in PNG and PDF. All 54 generated files matched byte for byte. The finished diagram (Figure 1) was kept unchanged. In an earlier check, the random capped shape test was repeated from cached data for the platform indicator and the 5 s threshold. Both matched the stored results exactly.
 
 Earlier checks on the arranged programs were as follows.
 

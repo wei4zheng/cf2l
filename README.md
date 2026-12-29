@@ -9,7 +9,7 @@ The paper asks at which length short videos gain most from being recommended. It
 | Folder | What it holds |
 |---|---|
 | `paper/` | Tables 1–4 in `tables/` and Figures 1–4 in `figures/`. Figure 1 is a finished diagram. |
-| `details/` | Tables D1–D23 and Figures D1–D10, including analyses beyond the paper |
+| `details/` | Tables D1–D24 and Figures D1–D10, including analyses beyond the paper |
 | `analysis/` | KuaiRand analysis programs in `code/` and aggregate estimates in `results/`, including alternative stay thresholds in `thresholds/` |
 | `cf2l/` | The split-sample two-segment test used in Section 5.5 and its unit tests |
 | `simulations/` | Additional simulations of that test, not reported in the paper |
@@ -26,13 +26,14 @@ python -m pip install -r requirements.txt
 
 ## Tables and figures from the stored results
 
-No data download is needed. The plots use Palatino Linotype. Run the four detail table programs first, then build the paper exhibits. The last three programs draw the detail figures and check selected points against the tables.
+No data download is needed. The plots use Palatino Linotype. Run the five detail table programs first, then build the paper exhibits. The last three programs draw the detail figures and check selected points against the tables.
 
 ```sh
 python details/engagement_tables.py
 python details/gain_tables.py
 python details/simulation_table.py
 python details/threshold_table.py
+python details/days_off_table.py
 python paper/tables.py
 python paper/figures.py
 python details/engagement_figures.py
@@ -77,7 +78,7 @@ The files under `results/` contain estimates, standard errors, counts and group 
 
 ## What has been checked
 
-A clean copy rebuilt all 27 CSV tables and 13 data figures from the stored results. The 35 package tests pass. The complete analysis has not been repeated from the raw data with the arranged programs. REPRODUCE.md gives the details.
+A clean copy rebuilt all 28 CSV tables and 13 data figures from the stored results. The 35 package tests pass. The complete analysis has not been repeated from the raw data with the arranged programs. REPRODUCE.md gives the details.
 
 ## License
 

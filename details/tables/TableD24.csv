@@ -1,0 +1,26 @@
+﻿"(a) Stay rate of long videos on non-working days, random exposure",,,,,,
+Time,Exposures,"Difference in the gap between long and shorter videos, non-working minus working days (pp)",Permutation p (one-sided),Regression coefficient (pp),"Standard error, clustered by viewer","Standard error, clustered by date"
+9:00 to 18:00,"470,798",0.06,0.428,0.07,0.27,0.27
+19:00 to 23:00,"264,793",-0.38,0.838,-0.41,0.37,0.20
+All day,"1,062,742",-0.26,0.893,-0.26,0.17,0.14
+,,,,,,
+"(b) By duration group, 9:00 to 18:00",,,,,,
+Duration group,Exposures on working days,Stay rate on working days (%),Exposures on non-working days,Stay rate on non-working days (%),Coefficient of non-working days relative to G1 (pp),
+G1,"22,296",17.77,"24,466",19.50,0,
+G2,"22,528",17.97,"25,075",18.72,-0.696 (0.289),
+G3,"22,968",18.82,"24,538",19.63,-0.587 (0.414),
+G4,"22,657",18.14,"24,921",19.86,-0.288 (0.366),
+G5,"22,497",19.30,"24,873",20.03,-0.485 (0.405),
+G6,"22,358",18.44,"24,798",19.53,-0.285 (0.434),
+G7,"22,493",18.58,"24,619",19.83,-0.285 (0.364),
+G8,"22,373",17.09,"24,469",18.40,-0.307 (0.313),
+G9,"22,146",16.68,"24,486",17.73,-0.521 (0.557),
+G10,"22,158",16.28,"24,079",16.17,-1.666 (0.529),
+,,,,,,
+(c) Matching gain on working and non-working days (percentage points),,,,,,
+Day type,G6 minus G1,G6 minus G10,,,,
+Working days,9.59 (1.17),5.19 (1.13),,,,
+Non-working days,8.34 (1.24),5.05 (1.17),,,,
+Difference,-1.25 (0.98),-0.14 (1.02),,,,
+,,,,,,
+Notes,"The sample covers 22 April to 8 May 2022. The seven non-working days were 23 and 30 April and 1, 2, 3, 4 and 8 May. The weekend dates 24 April and 7 May were official working days. G1 to G10 are the duration groups in Section 4.2. Long videos are in G8 to G10 (about 129 s or longer). Panel (a) includes video fixed effects, separate fixed effects for each viewer for long and shorter videos, and date and hour indicators. The permutation statistic compares the long-minus-shorter stay rate gap across the two types of day. A positive value indicates a smaller disadvantage for long videos on non-working days. The one-sided p-value tests for this reduction over all 19,448 ways of choosing seven of the 17 dates. The regression coefficient is for the interaction of long videos with non-working days. Panel (b) reports unadjusted stay rates under random exposure and interaction coefficients relative to G1, with standard errors clustered by date in parentheses. Panel (c) uses interactions in Model 3 to estimate matching gains separately for working and non-working days. The difference is non-working minus working days. Standard errors in parentheses are clustered by creator. pp denotes percentage points.",,,,,
