@@ -1,0 +1,9 @@
+﻿Measure,Videos,Mean,SD,Median
+Duration (s),51158,94.57,97.18,63.55
+ln(1 + likes),51158,8.24,2.02,8.31
+ln(1 + comments),51158,5.37,1.97,5.41
+ln(1 + shares),51158,4.12,1.91,4.08
+ln(1 + follows),51158,5.32,2.05,5.37
+ln(1 + exposures),51158,13.03,1.59,13.13
+,,,,
+Notes,"Likes, comments, shares, follows and exposures are numbers for one month. SD denotes the sample standard deviation.",,,

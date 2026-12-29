@@ -1,0 +1,38 @@
+﻿"(a) Replication sample, algorithmic exposure, at most 20 exposures per video",,,,
+Duration group,No fixed effects,Viewer,Creator,Viewer and creator
+G2,-0.13 (0.26),-0.31 (0.16),-0.18 (0.17),-0.15 (0.12)
+G3,1.17 (0.38),0.38 (0.20),0.05 (0.23),-0.47 (0.16)
+G4,2.20 (0.41),1.25 (0.23),0.40 (0.28),-0.43 (0.20)
+G5,6.32 (0.49),3.86 (0.27),2.87 (0.36),0.54 (0.25)
+G6,6.30 (0.52),4.15 (0.29),2.93 (0.39),0.07 (0.26)
+G7,5.88 (0.53),3.67 (0.29),2.94 (0.40),-0.35 (0.27)
+G8,4.75 (0.57),2.84 (0.32),2.13 (0.44),-1.63 (0.29)
+G9,2.41 (0.60),1.37 (0.32),1.15 (0.45),-2.82 (0.30)
+G10,0.58 (0.64),0.32 (0.33),-0.11 (0.48),-4.15 (0.32)
+Highest group,5,6,7,5
+Highest group minus G1,6.32,4.15,2.94,0.54
+p (rise),<0.001,<0.001,<0.001,0.261
+Highest group minus G10,5.74,3.83,3.05,4.69
+p (fall),<0.001,<0.001,<0.001,<0.001
+Classification,Rise then fall,Rise then fall,Rise then fall,Fall only
+Exposures,"5,534,319","5,534,319","5,223,746","5,223,746"
+Creators,"680,761","680,761","370,188","370,188"
+,,,,
+"(b) Main sample, all exposures",,,,
+Duration group,"Random exposure, viewer FE","Algorithmic exposure, viewer FE","Algorithmic minus random, viewer FE","Algorithmic minus random, viewer and video FE"
+G2,-0.22 (0.51),1.33 (1.12),2.57 (1.07),2.29 (0.78)
+G3,-0.18 (0.67),1.74 (1.32),3.70 (1.11),5.66 (0.81)
+G4,-0.28 (0.67),3.38 (1.23),5.79 (1.00),6.95 (0.82)
+G5,0.80 (0.69),5.27 (1.42),7.16 (1.24),8.59 (0.80)
+G6,-0.16 (0.68),5.37 (1.25),8.58 (1.03),10.58 (0.81)
+G7,0.00 (0.68),4.27 (1.22),7.41 (1.00),9.26 (0.81)
+G8,-1.10 (0.68),2.27 (1.32),6.41 (1.07),7.69 (0.84)
+G9,-1.74 (0.68),0.13 (1.25),5.06 (1.01),6.55 (0.80)
+G10,-2.72 (0.67),-1.55 (1.26),4.57 (1.00),6.00 (0.77)
+Highest group,5,6,6,6
+Classification,Fall only,Rise then fall,—,—
+G6 minus G1 (t),—,—,8.58 (8.32),10.58 (13.07)
+G6 minus G10 (t),—,—,4.01 (4.35),4.58 (5.85)
+Exposures,"1,062,733","976,236","2,039,711","2,039,711"
+,,,,
+Notes,"Coefficients are differences from duration group 1 in percentage points, with standard errors in parentheses. All models use the reduced set of controls. In Panel (a), standard errors are clustered by viewer and p-values come from the shape test with viewers as the unit of splitting; the models with creator fixed effects exclude 310,573 singleton exposures. In Panel (b), standard errors are clustered by creator. Columns 3 and 4 report the interaction of the duration groups with an indicator for algorithmic exposure in the pooled logs; with video fixed effects, the main effects of the duration groups are absorbed. FE = fixed effects. A dash indicates that the entry does not apply. G1 to G10 denote duration groups 1 to 10.",,,

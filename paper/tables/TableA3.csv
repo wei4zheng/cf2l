@@ -1,0 +1,40 @@
+﻿(a) Viewer characteristics and exposure counts,,,,,,,,,,,
+Exposure,Measure,G1,G2,G3,G4,G5,G6,G7,G8,G9,G10
+Random,ln(1 + days registered),6.810,6.816,6.805,6.812,6.809,6.810,6.809,6.813,6.805,6.809
+Random,ln(1 + accounts followed),4.948,4.944,4.940,4.944,4.947,4.944,4.945,4.943,4.950,4.942
+Random,ln(1 + followers),3.936,3.935,3.933,3.934,3.948,3.935,3.942,3.933,3.937,3.931
+Random,Fully active (%),70.2,70.3,70.4,70.1,70.6,70.3,70.5,70.2,70.3,70.2
+Random,Mean exposures per video,156.14,157.81,157.62,158.51,158.55,156.98,156.83,155.07,155.42,153.14
+Random,Median exposures per video,161.00,161.00,160.00,162.00,161.00,160.00,161.00,159.50,160.00,159.00
+Algorithmic,ln(1 + days registered),6.840,6.833,6.789,6.792,6.807,6.818,6.845,6.827,6.873,6.853
+Algorithmic,ln(1 + accounts followed),4.914,4.886,4.909,4.903,4.901,4.893,4.914,4.920,4.917,4.908
+Algorithmic,ln(1 + followers),4.093,3.993,3.937,3.886,3.902,3.832,3.928,3.851,3.854,3.843
+Algorithmic,Fully active (%),74.8,74.6,72.7,72.7,73.5,75.0,75.1,75.1,76.8,76.4
+Algorithmic,Relative tolerance (pp),-1.75,-1.82,-1.79,-1.74,-1.72,-1.36,-1.38,-1.18,-0.98,-1.01
+Algorithmic,Baseline stay rate (%),14.6,15.1,15.6,15.6,16.6,16.7,16.0,16.3,16.4,15.8
+Algorithmic,Mean exposures per video,159.23,153.19,180.29,142.87,129.55,113.40,150.33,117.36,134.18,159.31
+Algorithmic,Median exposures per video,45.00,37.00,43.00,35.00,32.00,30.00,34.00,28.00,29.00,33.50
+,,,,,,,,,,,
+(b) Coverage of viewer propensities,,,,,,,,,,,
+Measure,Random viewers,Algorithmic viewers,Algorithmic exposures,,,,,,,,
+Relative tolerance,11880,11745,457846,,,,,,,,
+Baseline stay rate,27000,—,976309,,,,,,,,
+,,,,,,,,,,,
+(c) Relative tolerance under algorithmic exposure,,,,,,,,,,,
+Contrast,Estimate (pp),t,,,,,,,,,
+Group 10 minus group 1,0.74,3.92,,,,,,,,,
+Linear trend per group,0.10,6.91,,,,,,,,,
+,,,,,,,,,,,
+(d) Adjusted stay rates under algorithmic exposure (%),,,,,,,,,,,
+Per video,Model,G1,G2,G3,G4,G5,G6,G7,G8,G9,G10
+Up to 20,Baseline controls,41.9,44.4,47.6,47.7,51.5,52.5,51.1,49.8,47.5,44.9
+Up to 20,Adding viewer propensities,42.2,45.4,48.1,48.6,51.5,51.8,50.7,49.0,46.8,44.5
+All,Baseline controls,50.6,53.6,52.8,54.3,58.0,57.9,55.5,54.6,52.7,50.2
+All,Adding viewer propensities,51.5,54.2,53.6,55.2,57.5,56.8,55.2,53.7,51.5,49.9
+,,,,,,,,,,,
+(e) Change in the group 6 minus group 1 contrast,,,,,,,,,,,
+Per video,Baseline (pp),Adjusted (pp),Reduction (pp),Reduction (%),95% CI (pp),Assessment,,,,,
+Up to 20,10.58,9.57,1.01,9.5,"[-0.08, 2.15]",Supplementary,,,,,
+All,7.25,5.31,1.94,26.7,"[0.37, 3.69]",Criterion unmet,,,,,
+,,,,,,,,,,,
+Notes,"“Up to 20” retains at most 20 exposures per video. G1 to G10 denote duration groups 1 to 10, which start at approximately 8, 15, 25, 41, 63, 81, 100, 129, 169 and 232 s, respectively. Viewer propensities use random exposures. Relative tolerance is the difference in stay rates above versus at or below 80.82 s, requiring at least ten exposures on each side. Baseline stay rate uses all random exposures per viewer. A dash denotes an unreported count. The extended model adds both propensities and the interaction of relative tolerance with centered duration. The criterion requires a reduction of at least 30% and a 95% creator bootstrap interval excluding zero. Differences use percentage points (pp). CI denotes the confidence interval.",,,,,,,,,,

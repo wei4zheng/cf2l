@@ -1,0 +1,26 @@
+﻿(a) Timing of algorithmic relative to random exposures,,,,,
+Duration group,"Median position in session, random","Median position in session, algorithmic","Mean position, algorithmic minus random","Mean days since upload, algorithmic minus random",
+G1,52,99,78.2 (5.2),-2.53 (0.15),
+G2,52,100,76.6 (5.1),-2.23 (0.14),
+G3,52,95,62.7 (4.3),-2.40 (0.11),
+G4,53,94,58.4 (4.3),-2.71 (0.17),
+G5,52,83,41.1 (4.6),-2.74 (0.16),
+G6,52,78,39.1 (3.6),-2.75 (0.18),
+G7,52,75,34.6 (3.3),-2.40 (0.12),
+G8,52,74,31.2 (4.1),-2.77 (0.19),
+G9,52,69,24.0 (3.6),-2.17 (0.17),
+G10,53,71,26.5 (3.1),-1.79 (0.14),
+G5–G7 minus G1,—,—,-39.9 (5.7),-0.10 (0.17),
+G5–G7 minus G10,—,—,11.8 (3.8),-0.84 (0.17),
+,,,,,
+(b) Differences in the matching gain with controls for timing (percentage points),,,,,
+Model,Controls for timing,G6 minus G1,G6 minus G10,Share of the rise removed (%),Share of the decline removed (%)
+1,"None (model of Table 3, common period)",8.97 (1.12),5.27 (1.05),—,—
+2,"Position in session (6 steps), time slot (12), days since upload (2 steps)",8.83 (1.11),5.45 (1.04),—,—
+3,"Model 2, with each control interacted with the duration groups",8.77 (1.10),5.42 (1.03),"2.2 [-0.3, 4.8]","-2.7 [-7.5, 2.1]"
+4,"Model 3 plus earlier exposures of the video (5 steps), interacted with the duration groups",8.77 (1.10),5.40 (1.03),—,—
+5,Model 3 plus calendar day,8.77 (1.10),5.40 (1.03),"2.3 [-0.2, 4.8]","-2.4 [-7.2, 2.3]"
+6,"Model 5, with position in 9 steps",8.63 (1.09),5.45 (1.02),"3.9 [1.1, 6.6]","-3.3 [-8.5, 1.9]"
+7,Model 6 plus calendar day interacted with the duration groups,8.58 (1.10),5.41 (1.03),"4.4 [1.3, 7.5]","-2.7 [-8.2, 2.7]"
+,,,,,
+Notes,"Position in session is the number of videos shown to the viewer in earlier requests of the same session, counted over all feeds and all videos of the complete log; the videos of one request share the same position, and a pause of more than 30 min starts a new session. Panel (a) uses the 1,073,405 exposures of the common period before single observations are removed; standard errors in parentheses are clustered by creator, and G5–G7 is the equally weighted mean of the three groups. Panel (b) uses 1,073,392 exposures of videos by 4,871 creators. Model 1 is the model of the matching gain for the common period in Table 3, and the other models add controls for timing to it; all include viewer and video fixed effects, with standard errors clustered by creator. Position enters in six steps (0, 1–4, 5–9, 10–19, 20–39, 40 or more) or in nine, with the last step divided into 40–79, 80–159, 160–319 and 320 or more. Time slots are six periods of four hours, separately for weekdays and weekends. Days since upload enter in two steps (up to 14, 15 or more), because all videos of the pool were uploaded between 9 and 11 April 2022. Earlier exposures of the video are the logarithm of one plus its earlier algorithmic exposures in the main feed since 8 April among the viewers of the data set, in five steps; they are in part a result of the algorithm's own choices and were set in advance as a sensitivity analysis only. The share removed is one minus the ratio of the difference to that of model 1, with 95% intervals in brackets from the delta method, clustered by creator; it was computed for model 3 as specified in advance and for the models added afterwards. Models 2 to 4 were specified before the results were known, with model 3 as the main one and 25% of the rise as the threshold for a notable part. Models 5 to 7 were added afterwards. In all models the gain was largest in duration group 6. Dashes indicate statistics that were not computed. G1 to G10 denote duration groups 1 to 10.",,,,

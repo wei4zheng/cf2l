@@ -1,0 +1,25 @@
+{
+ "median": 1189.0,
+ "users": 27044,
+ "missing_users": 0,
+ "Rall": {
+  "active_missing": 256,
+  "registration_missing": 0,
+  "users_missing": 0
+ },
+ "Sall": {
+  "active_missing": 201,
+  "registration_missing": 0,
+  "users_missing": 0
+ },
+ "Rcap": {
+  "active_missing": 26,
+  "registration_missing": 0,
+  "users_missing": 0
+ },
+ "Scap": {
+  "active_missing": 35,
+  "registration_missing": 0,
+  "users_missing": 0
+ }
+}

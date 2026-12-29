@@ -1,0 +1,35 @@
+{
+ "within_cap": {
+  "model": "K3",
+  "mode": "cap",
+  "use": "primary",
+  "shape": "fall_only",
+  "peak": 5,
+  "decision": "not_met"
+ },
+ "within_all": {
+  "model": "K3",
+  "mode": "all",
+  "use": "supplementary",
+  "shape": "fall_only",
+  "peak": 5,
+  "decision": "not_met"
+ },
+ "gain_all": {
+  "model": "P2",
+  "mode": "all",
+  "use": "primary",
+  "p_first": 8.479569204839788e-39,
+  "p_last": 2.5444067547339874e-09,
+  "decision": "gain_rises_then_falls"
+ },
+ "gain_cap": {
+  "model": "P2",
+  "mode": "cap",
+  "use": "supplementary",
+  "p_first": 1.651902715591457e-32,
+  "p_last": 8.943124721601374e-06,
+  "decision": "gain_rises_then_falls"
+ },
+ "smoke": false
+}

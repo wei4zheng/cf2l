@@ -1,0 +1,9 @@
+/data/
+analysis/*/cache/
+analysis/*/results_smoke/
+analysis/*/results_g_smoke/
+simulations/*/results/
+simulations/*/results_smoke*/
+simulations/*/results_probe/
+__pycache__/
+*.pyc

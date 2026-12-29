@@ -1,0 +1,82 @@
+{
+ "curve_Rall_O2": {
+  "first": 1.0,
+  "last": 2.527363706526595e-18,
+  "shape": "fall_only"
+ },
+ "curve_Rall_O3": {
+  "first": 1.2392793494667203e-23,
+  "last": 7.464388448164106e-05,
+  "shape": "rise_then_fall"
+ },
+ "curve_Rall_O4": {
+  "first": 1.0,
+  "last": 3.2326620894873138e-71,
+  "shape": "fall_only"
+ },
+ "curve_Rall_O5": {
+  "first": 1.0,
+  "last": 0.0037216801655327023,
+  "shape": "fall_only"
+ },
+ "curve_Rall_O6": {
+  "first": 1.0,
+  "last": 1.0,
+  "shape": "undetermined"
+ },
+ "curve_Rall_O7": {
+  "first": 1.0,
+  "last": 1.0,
+  "shape": "undetermined"
+ },
+ "curve_Rall_O8": {
+  "first": 1.0,
+  "last": 1.0,
+  "shape": "undetermined"
+ },
+ "curve_Rall_O9": {
+  "first": 1.0,
+  "last": 0.0030837776202550086,
+  "shape": "fall_only"
+ },
+ "curve_Sall_O2": {
+  "first": 1.0,
+  "last": 2.544266958854918e-07,
+  "shape": "fall_only"
+ },
+ "curve_Sall_O3": {
+  "first": 2.2738024012604847e-82,
+  "last": 1.0,
+  "shape": "rise_only"
+ },
+ "curve_Sall_O4": {
+  "first": 1.0,
+  "last": 3.566958045577738e-36,
+  "shape": "fall_only"
+ },
+ "curve_Sall_O5": {
+  "first": 1.0,
+  "last": 0.33956952459126516,
+  "shape": "undetermined"
+ },
+ "curve_Sall_O6": {
+  "first": 1.0,
+  "last": 1.0,
+  "shape": "undetermined"
+ },
+ "curve_Sall_O7": {
+  "first": 1.0,
+  "last": 1.0,
+  "shape": "undetermined"
+ },
+ "curve_Sall_O8": {
+  "first": 0.13545050804360512,
+  "last": 1.0,
+  "shape": "undetermined"
+ },
+ "curve_Sall_O9": {
+  "first": 1.0,
+  "last": 0.7810900711686604,
+  "shape": "undetermined"
+ }
+}

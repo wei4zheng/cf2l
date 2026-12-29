@@ -1,0 +1,8 @@
+﻿Outcome,Total difference,Total t,Adjusted difference,Adjusted t,Rate difference (pp),Rate t,Attenuation (%),95% CI (%)
+ln(1 + likes),-0.271,-3.18,-0.042,-1.50,-0.10,-1.81,84.5,"[64.4, 105.5]"
+ln(1 + comments),-0.345,-3.44,-0.137,-2.16,0.00,0.30,60.2,"[33.8, 95.2]"
+ln(1 + shares),-0.083,-0.99,0.122,2.37,0.00,0.45,—,—
+ln(1 + follows),-0.061,-0.71,0.163,3.42,0.01,1.62,—,—
+ln(1 + exposures),-0.193,-3.11,—,—,—,—,—,—
+,,,,,,,,
+Notes,The contrast compares videos lasting at least 360.80 s with those lasting 284.90 to under 360.80 s. Adjusted estimates additionally control for ln(1 + exposures). Rates divide the monthly numbers by exposures for videos with at least 20 exposures in the month. Rate differences use percentage points (pp). Attenuation equals one minus the adjusted difference divided by the total difference. Its interval uses 500 bootstrap samples of creators. Dashes indicate inapplicable estimates or an absolute total t below 1.96. CI denotes the confidence interval.,,,,,,,

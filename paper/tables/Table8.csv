@@ -1,0 +1,19 @@
+﻿Duration group,"Long view, all exposures (pp)","Long view, up to 20 per video (pp)","Profile visit, all exposures (pp)","Profile visit, up to 20 per video (pp)","Like, all exposures (pp)","Like, up to 20 per video (pp)"
+G1,0,0,0,0,0,0
+G2,0.99 (0.98),0.07 (1.04),-0.01 (0.17),-0.35 (0.30),-0.55 (0.29),-1.03 (0.36)
+G3,5.66 (1.06),4.63 (1.11),0.22 (0.25),-0.36 (0.32),-0.56 (0.27),-1.16 (0.36)
+G4,7.21 (1.03),5.88 (1.09),0.25 (0.21),-0.15 (0.33),-1.02 (0.25),-1.34 (0.34)
+G5,10.12 (1.09),8.97 (1.13),0.29 (0.20),-0.16 (0.32),-1.05 (0.26),-1.56 (0.34)
+G6,10.72 (1.05),8.86 (1.17),1.33 (0.28),1.13 (0.38),-1.10 (0.25),-1.62 (0.35)
+G7,9.65 (1.01),9.02 (1.17),0.83 (0.22),0.47 (0.36),-1.25 (0.24),-1.76 (0.33)
+G8,6.80 (1.03),7.56 (1.15),1.10 (0.26),0.38 (0.34),-1.14 (0.25),-1.60 (0.33)
+G9,5.26 (0.98),3.86 (1.08),0.78 (0.20),0.15 (0.33),-1.55 (0.23),-2.11 (0.32)
+G10,3.55 (0.92),3.48 (1.08),0.10 (0.17),0.09 (0.31),-1.49 (0.24),-1.94 (0.32)
+G6 minus G1,10.72 (1.05),8.86 (1.17),1.33 (0.28),1.13 (0.38),-1.10 (0.25),-1.62 (0.35)
+t,10.17,7.55,4.67,2.97,-4.37,-4.68
+Holm-adjusted p (one-sided),<0.001,<0.001,<0.001,0.003,1.000,1.000
+G6 minus G10,7.16 (0.92),5.37 (1.17),1.23 (0.29),1.03 (0.37),0.38 (0.17),0.32 (0.28)
+t,7.80,4.58,4.31,2.78,2.21,1.13
+Holm-adjusted p (one-sided),<0.001,<0.001,<0.001,0.005,0.014,0.129
+,,,,,,
+Notes,"G1 to G10 denote duration groups 1 to 10, which start at approximately 8, 15, 25, 41, 63, 81, 100, 129, 169 and 232 s, respectively. The sample covers 22 April to 8 May 2022 and includes 5,465 videos by 4,871 creators, with 861,598 random and 211,807 algorithmic exposures. Fixed-effects coefficients measure how much the gain from algorithmic over random exposure differs from the gain in G1, the reference group, in percentage points (pp). Models include viewer and video fixed effects and the reduced set of controls. Standard errors in parentheses are clustered by creator. After singleton removal, the models use 1,073,392 exposures under “All exposures” and 164,282 under “Up to 20 per video” (at most 20 exposures per video). For each contrast and exposure limit separately, the Holm correction covers four outcomes (stay rate, long view, profile visit and like).",,,,,

@@ -1,0 +1,44 @@
+{
+ "seed": 20270702,
+ "cap_seed": 20270401,
+ "R": {
+  "before": {
+   "n": 1062742,
+   "users": 27000,
+   "videos": 6786,
+   "authors": 5846
+  },
+  "after": {
+   "n": 1062742,
+   "users": 27000,
+   "videos": 6786,
+   "authors": 5846
+  },
+  "cap": {
+   "n": 134529,
+   "users": 24119,
+   "videos": 6786,
+   "authors": 5846
+  }
+ },
+ "S": {
+  "before": {
+   "n": 976978,
+   "users": 26418,
+   "videos": 6786,
+   "authors": 5846
+  },
+  "after": {
+   "n": 976978,
+   "users": 26418,
+   "videos": 6786,
+   "authors": 5846
+  },
+  "cap": {
+   "n": 104159,
+   "users": 20154,
+   "videos": 6786,
+   "authors": 5846
+  }
+ }
+}

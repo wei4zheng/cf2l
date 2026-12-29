@@ -1,0 +1,24 @@
+﻿Scenario,n,Main version,Linear version,Two lines,Quadratic,End slopes
+Inverted U,,,,,,
+"Asymmetric, peak at 0.25","2,000",94.4,81.7,94.6,62.7,73.6
+"Asymmetric, peak at 0.25","5,000",100 (100),100,100,95.9,97.6
+"Asymmetric, peak at 0.25, 30 clusters","2,000",90.4,74.0,91.4,62.8,74.6
+"Wide, peak at 0.78","5,000",86.8 (79.4),85.2,94.2,2.0,0
+"Narrow, peak at 0.88","5,000",1.0 (67.4),1.2,95.0,0,0
+No inverted U,,,,,,
+"Rise, plateau from 0.40","2,000",1.1,0.4,4.6,98.3,76.0
+"Rise, plateau from 0.40","5,000",1.4 (0.7),0.2,3.1,100,98.2
+"Logarithmic rise, skewed X","5,000",0 (0),0,21.5,98.1,26.8
+"No effect, mixed nonlinear confounding","2,000",0.2,12.9,53.9,97.8,98.9
+"No effect, mixed nonlinear confounding","5,000",0.2 (0.2),38.0,85.7,100,100
+"No effect, threshold confounding","2,000",1.6,77.8,100,100,100
+"No effect, threshold confounding","5,000",0 (0),99.6,100,100,100
+"No effect, smooth confounding, not polynomial","2,000",0.6,98.2,100,100,100
+"No effect, smooth confounding, not polynomial","5,000",0.2 (0.2),100,100,100,100
+"Failure cases, no effect of X",,,,,,
+Product of three controls,"2,000",100,100,100,4.2,100
+Unobserved confounder,"2,000",7.4,0.4,9.6,37.0,43.6
+Unobserved confounder,"5,000",50.8 (44.0),5.4,31.2,75.6,79.2
+Unobserved confounder,"20,000",100 (100),60.0,86.5,100,100
+,,,,,,
+Notes,"Each row rests on 500 or 1000 data sets, except for the row with n = 20,000, which rests on 200. The main version and the linear version use five random splits, and the other three procedures use the whole data set. The breakpoint is searched between the 20th and 80th percentiles of X. Figures in parentheses use the wider search range of the analyses in the main text (Appendix C, step 3), which runs from about the 6th to the 94th percentile for n = 5000 and from the 5th to the 95th for n = 20,000. In rows with n = 5000 and 1000 data sets, the linear version was run on the first 500. Two lines is the test of Simonsohn (2018) with clustered standard errors, and end slopes is the test of Lind and Mehlum (2010). Quadratic requires a significant positive linear term and a significant negative squared term. The threshold and smooth designs and the rows with an unobserved confounder and n = 5000 or 20,000 were added after the main run.",,,,,

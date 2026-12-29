@@ -1,0 +1,46 @@
+﻿"(a) Taste fit and staying under random exposure, by duration group",,,,,,,
+Duration group,"First measure: linear, fixed effects (pp)","Finer measure: linear, fixed effects (pp)",First measure: logit coefficient,Finer measure: logit coefficient,First measure: average marginal effect (pp),Finer measure: average marginal effect (pp),"Finer measure: mean taste fit, algorithmic minus random exposure"
+G1,7.56 (0.51),12.69 (0.45),0.694 (0.039),1.046 (0.032),8.88 (0.50),13.65 (0.42),0.214 (0.008)
+G2,8.33 (0.51),13.68 (0.45),0.698 (0.039),1.061 (0.032),8.95 (0.49),13.87 (0.42),0.228 (0.008)
+G3,9.25 (0.53),14.37 (0.46),0.703 (0.039),1.026 (0.032),9.36 (0.52),13.75 (0.43),0.219 (0.009)
+G4,10.50 (0.53),15.04 (0.45),0.874 (0.040),1.111 (0.031),11.60 (0.52),14.70 (0.41),0.262 (0.009)
+G5,8.61 (0.53),14.33 (0.45),0.749 (0.038),1.032 (0.030),10.13 (0.51),13.99 (0.40),0.279 (0.010)
+G6,9.21 (0.56),14.47 (0.45),0.880 (0.043),1.178 (0.032),11.45 (0.56),15.31 (0.41),0.277 (0.010)
+G7,9.26 (0.54),13.84 (0.44),0.828 (0.041),1.065 (0.031),10.78 (0.53),13.97 (0.40),0.277 (0.009)
+G8,8.09 (0.53),12.57 (0.43),0.861 (0.044),1.062 (0.032),10.65 (0.54),13.35 (0.40),0.272 (0.009)
+G9,7.69 (0.51),11.38 (0.43),0.898 (0.044),1.029 (0.033),10.68 (0.52),12.60 (0.39),0.272 (0.009)
+G10,6.02 (0.51),10.92 (0.43),0.710 (0.046),0.979 (0.034),8.01 (0.51),11.47 (0.39),0.271 (0.009)
+Pooled,8.46 (0.20),13.33 (0.17),—,—,—,—,—
+G5–G7 minus G1,1.47 (0.60),1.52 (0.51),0.125 (0.046),0.046 (0.037),1.91 (0.59),0.77 (0.47),0.063 (0.010)
+Holm-adjusted p (one-sided),0.007,0.001,0.006,0.106,<0.001,0.051,<0.001
+"Holm-adjusted p, two-way clustering",0.020,0.016,0.024,0.163,0.003,0.097,—
+G5–G7 minus G10,3.00 (0.59),3.29 (0.48),0.109 (0.050),0.113 (0.037),2.78 (0.58),2.95 (0.44),0.007 (0.011)
+Holm-adjusted p (one-sided),<0.001,<0.001,0.015,0.002,<0.001,<0.001,0.262
+"Holm-adjusted p, two-way clustering",<0.001,<0.001,0.044,0.032,<0.001,<0.001,—
+Viewers,"13,700","26,102","13,700","26,102","13,700","26,102",—
+Random exposures,"637,037","1,035,230","637,037","1,035,230","637,037","1,035,230",—
+,,,,,,,
+"(b) Contrasts for the two measures on the same 13,700 viewers",,,,,,,
+Model,Measure,Viewer's earlier stay rate computed from,G5–G7 minus G1,Holm-adjusted p (one-sided),G5–G7 minus G10,Holm-adjusted p (one-sided),
+"Linear, fixed effects (pp)",First measure,—,1.47 (0.60),0.007,3.00 (0.59),<0.001,
+"Linear, fixed effects (pp)",Finer measure,—,1.45 (0.66),0.014,3.74 (0.62),<0.001,
+Logit coefficient,First measure,Videos of the pool,0.125 (0.046),0.006,0.109 (0.050),0.015,
+Logit coefficient,First measure,All videos,0.138 (0.047),0.003,0.113 (0.051),0.014,
+Logit coefficient,Finer measure,Videos of the pool,0.017 (0.051),0.365,0.081 (0.052),0.124,
+Logit coefficient,Finer measure,All videos,-0.008 (0.051),0.561,0.086 (0.053),0.100,
+Average marginal effect (pp),First measure,Videos of the pool,1.91 (0.59),<0.001,2.78 (0.58),<0.001,
+Average marginal effect (pp),Finer measure,All videos,0.27 (0.63),0.334,3.15 (0.59),<0.001,
+,,,,,,,
+(c) Share of the difference in the matching gain accounted for (%),,,,,,,
+Measure,Estimate,Group 6 minus group 1,Group 6 minus group 10,,,,
+First measure,Product of coefficient and difference in means,"5.3 [0.5, 9.5]","10.4 [2.9, 18.1]",,,,
+First measure,"Within the model of the gain, linear","4.3 [0.3, 9.1]","12.9 [5.2, 25.0]",,,,
+First measure,"Within the model of the gain, twelve steps","5.4 [0.6, 11.0]","14.0 [4.9, 28.3]",,,,
+Finer measure,Product of coefficient and difference in means,"14.3 [7.3, 20.0]","19.9 [7.6, 31.3]",,,,
+Finer measure,"Product, ten steps","16.5 [8.4, 23.0]","19.8 [4.8, 33.1]",,,,
+Finer measure,"Within the model of the gain, linear","11.0 [4.7, 17.6]","17.2 [5.9, 31.3]",,,,
+Finer measure,"Within the model of the gain, twelve steps","16.1 [8.4, 24.2]","20.1 [5.4, 36.7]",,,,
+Finer measure with earlier staying in the topic,Product of coefficients and differences in means,"15.9 [8.5, 21.9]","22.8 [10.8, 35.4]",,,,
+Finer measure with earlier staying in the topic,"Within the model of the gain, linear","12.1 [5.2, 18.9]","19.3 [7.6, 34.6]",,,,
+,,,,,,,
+Notes,"The first measure uses first-level topic categories and the exposures of the videos of the pool from 8 to 21 April. The finer measure uses second-level topic categories and all videos shown in that period (Section 3.2). Both range from 0 to 1. G1 to G10 denote duration groups 1 to 10, defined as in Table 5, and pp denotes percentage points. Panel (a): the linear models include viewer and video fixed effects, and the logit models control for the viewer's earlier stay rate, the stay rate of the video in other random exposures and the date. The average marginal effects belong to the logit models, with standard errors from the delta method. Standard errors in parentheses are clustered by viewer, and by creator in the last column, which uses at most 20 exposures per video and mode. Two-way clustering is by viewer and creator. Contrasts use the equally weighted mean of the coefficients for G5–G7. Panel (b) compares the two measures on the 13,700 viewers for whom the first measure is defined. In the logit model the viewer's earlier stay rate is computed from the videos of the pool, as in Table 5, or from all videos. The panel was added after the results of Panel (a) were known. Panel (c): the product multiplies the coefficient of taste fit in a duration group by the difference in mean taste fit between the two modes and relates it to the differences in the gain of 8.97 and 5.27 percentage points. Within the model of the gain, an index replaces staying as the outcome: taste fit multiplied by the coefficient of its duration group, or the coefficient of its step, with coefficients from the random exposures of the videos in this model. The model uses 13,700 viewers for the first measure (differences in the gain: 8.79 and 4.76 points) and 26,119 viewers for the finer measure (9.08 and 5.23 points). On the 13,700 viewers, the linear estimate for the finer measure was 10.3% and 19.3%. With coefficients from the random exposures of all videos, the estimates for the finer measure were 10.1% and 17.2% (linear) and 13.8% and 18.1% (twelve steps). Ten steps divide taste fit at its 10th to 90th percentiles, and twelve steps also at its 95th and 99th. Earlier staying in the topic is the viewer's stay rate with videos of the topic from 8 to 21 April, smoothed by adding 10 exposures at the viewer's overall stay rate, minus this overall rate, as a percentile rank. Brackets give the 2.5th and 97.5th percentiles of 300 bootstrap samples of creators. For the product, the difference in the gain is held fixed; within the model of the gain, each sample repeats the estimation of the coefficients, the index and the gain, while the taste-fit scores and the cut points of the steps are held fixed. The rows for the first measure within the model of the gain were computed afterwards for comparison. The threshold set in advance for the rise was 30%. Dashes indicate statistics that do not apply.",,,,,,

@@ -1,0 +1,8 @@
+{
+ "algorithmic": "replicated",
+ "S_shape": "rise_then_fall",
+ "S_peak": 5,
+ "random": "insufficient_sample",
+ "R_n": 1296,
+ "R_shape": "undetermined"
+}

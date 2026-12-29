@@ -1,0 +1,16 @@
+﻿(a) Adjusted platform measures,,,,,,,,,,,,
+Measure,Videos,G1,G2,G3,G4,G5,G6,G7,G8,G9,G10,Pattern
+Valid plays (%),6786,35.6,35.3,36.8,36.5,36.0,35.9,36.0,34.8,35.1,35.7,Inconclusive
+Long views (%),6786,26.5,24.3,28.3,28.6,28.4,28.3,28.9,27.9,27.9,27.8,Inconclusive
+Completions (%),6786,25.0,21.1,18.6,14.7,12.4,11.6,10.8,9.2,8.2,5.9,Fall only
+Plays (%),6786,71.6,69.3,65.6,64.2,61.9,60.6,60.9,59.7,61.1,64.4,Fall only
+ln(1 + exposures),6786,13.317,13.182,13.513,13.462,13.509,13.510,13.604,13.511,13.538,13.604,Inconclusive
+,,,,,,,,,,,,
+(b) Exposures with more than 7 s of viewing (%),,,,,,,,,,,,
+Exposure,Per video,G1,G2,G3,G4,G5,G6,G7,G8,G9,G10,
+Random,Up to 20,18.2,17.7,18.3,18.1,19.2,17.9,19.0,17.5,16.4,15.9,
+Random,All,17.9,17.9,18.5,18.2,19.1,18.2,18.3,17.2,16.5,15.5,
+Algorithmic,Up to 20,37.8,40.7,46.6,47.1,51.5,52.8,51.7,49.3,47.7,45.3,
+Algorithmic,All,44.4,48.4,50.7,52.9,56.5,57.1,55.0,53.2,51.2,49.1,
+,,,,,,,,,,,,
+Notes,"“Up to 20” retains at most 20 exposures per video. G1 to G10 denote duration groups 1 to 10, which start at approximately 8, 15, 25, 41, 63, 81, 100, 129, 169 and 232 s, respectively. Panel (a) uses the platform's statistics for one month, which cover all feeds. The platform reports averages over records, one for each day and feed, and the monthly numbers are these averages multiplied by the number of records. Plays of each kind are divided by exposures; every video had at least 20 exposures in the month. Patterns come from the shape test without Holm adjustment. Panel (b) gives unadjusted shares of the exposures in the main recommendation feed with a recorded playing time of more than 7 s.",,,,,,,,,,,
