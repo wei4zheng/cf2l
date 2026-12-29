@@ -10,12 +10,12 @@ The paper asks at which length short videos gain most from being recommended. It
 |---|---|
 | `paper/` | Programs that write the tables and figures from the stored results, and their output in `paper/tables/` and `paper/figures/` |
 | `analysis/` | One folder for each analysis of the KuaiRand data. `code/` holds the programs and `results/` the stored results |
-| `simulations/` | The simulation study of the two-segment test (Supplement S3) |
-| `cf2l/` | The two-segment test (Appendix C) as a Python package, with its tests |
+| `simulations/` | The simulation study of the two-segment test (Supplement S2) |
+| `cf2l/` | The two-segment test (Supplement S2.1) as a Python package, with its tests |
 
 [REPRODUCE.md](REPRODUCE.md) lists for every table and figure the programs, the stored results and the output file. It also gives the commands for a full rerun.
 
-In `analysis/`, `content_checks/` holds the checks on topics, on the recorded playing time, on the position of the peak and on two-way clustering (Tables 5, A6 and A7, Figure 2). `platform_totals/` turns the platform statistics, which are averages over days and feeds, into totals for one month (Tables A5 and S1 to S5).
+In `analysis/`, `content_checks/` holds the checks on topics, on the recorded playing time, on the position of the peak and on two-way clustering (Tables 5, S8 and S9, Figure 2). `platform_totals/` turns the platform statistics, which are averages over days and feeds, into totals for one month (Tables S7 and S11 to S15).
 
 ## Installation
 

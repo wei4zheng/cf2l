@@ -28,7 +28,7 @@ def describe():
                 mean_per_video=frequency.mean(),median_per_video=frequency.median(),
                 videos=d[VIDEO_KEY].nunique(), creators=d[CREATOR_KEY].nunique(),
                 means=[get(key+'O'+str(i)).mean() for i in range(1,10)])
-    # Agreement of the long-view indicator with a playing time of 18 seconds or the full length (Appendix B).
+    # Agreement of the long-view indicator with a playing time of 18 seconds or the full length (Supplement S1).
     out['long_view_rule'] = {}
     for key in ('Sall','Rall'):
         d=frame(key)

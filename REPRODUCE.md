@@ -18,24 +18,26 @@ The programs in `paper/` read only the stored results. Run them in the order giv
 | Table 6 | `engagement_tables.py` | `fixed_effects` | `tables/Table6.csv` |
 | Table 7 | `gain_tables.py` | `gain`, `topics` | `tables/Table7.csv` |
 | Table 8 | `gain_tables.py` | `gain` | `tables/Table8.csv` |
-| Tables A1–A3 | `engagement_tables.py` | `measures` | `tables/TableA1.csv` through `TableA3.csv` |
-| Table A4 | `engagement_tables.py` | `replication` | `tables/TableA4.csv` |
-| Table A5 | `engagement_tables.py` | `platform_totals` (a), `replication` (b) | `tables/TableA5.csv` |
-| Table A6 | `gain_tables.py` | `gain`, `scales`, `fine_taste`, `content_checks` | `tables/TableA6.csv` |
-| Table A7 | `gain_tables.py` | `content_checks` | `tables/TableA7.csv` |
-| Table A8 | `gain_tables.py` | `gain`, `timing` | `tables/TableA8.csv` |
-| Table A9 | Variable definitions in Appendix B | No computation | None |
-| Tables S1–S4 | `engagement_tables.py` | `platform_totals` | `tables/TableS1.csv` through `TableS4.csv` |
-| Table S5 | `engagement_tables.py` | `replication` and `platform_totals/results/ads.json` (d) | `tables/TableS5.csv` |
-| Table S6 | `simulation_table.py` | `simulations/results/counts.csv` | `tables/TableS6.csv` |
+| Table S1 | Variable definitions in Supplement S1 | No computation | None |
+| Table S2 | `simulation_table.py` | `simulations/results/counts.csv` | `tables/TableS2.csv` |
+| Tables S3–S5 | `engagement_tables.py` | `measures` | `tables/TableS3.csv` through `TableS5.csv` |
+| Table S6 | `engagement_tables.py` | `replication` | `tables/TableS6.csv` |
+| Table S7 | `engagement_tables.py` | `platform_totals` (a), `replication` (b) | `tables/TableS7.csv` |
+| Table S8 | `gain_tables.py` | `content_checks` | `tables/TableS8.csv` |
+| Table S9 | `gain_tables.py` | `gain`, `scales`, `fine_taste`, `content_checks` | `tables/TableS9.csv` |
+| Table S10 | `gain_tables.py` | `gain`, `timing` | `tables/TableS10.csv` |
+| Table S11 | `engagement_tables.py` | `replication` and `platform_totals/results/ads.json` (d) | `tables/TableS11.csv` |
+| Tables S12–S15 | `engagement_tables.py` | `platform_totals` | `tables/TableS12.csv` through `TableS15.csv` |
 | Figure 1 | Finished diagram | None | `figures/Figure1.png` |
 | Figure 2 | `paired_figures.py` | `measures`, `content_checks/results/curves.json` | `figures/Figure2.png`, `.pdf` |
-| Figures A1, A2 | `engagement_figures.py` | `measures` | `figures/FigureA1.png`, `FigureA2.png` and PDFs |
-| Figure S1 | `paired_figures.py` | `platform_totals` | `figures/FigureS1.png`, `.pdf` |
 | Figures 3, 4 | `gain_figures.py` | `gain`, `scales` | `figures/Figure3.png`, `.pdf` and so on |
 | Figure 5 | `gain_figures.py` | `gain`, `topics` | `figures/Figure5.png`, `.pdf` |
 | Figure 6 | `gain_figures.py` | `gain` | `figures/Figure6.png`, `.pdf` |
-| Figures 7, A3 | `engagement_figures.py` | `replication` | `figures/Figure7.png`, `.pdf` and so on |
+| Figures 7, S3 | `engagement_figures.py` | `replication` | `figures/Figure7.png`, `.pdf` and so on |
+| Figures S1, S2 | `engagement_figures.py` | `measures` | `figures/FigureS1.png`, `FigureS2.png` and PDFs |
+| Figure S4 | `paired_figures.py` | `platform_totals` | `figures/FigureS4.png`, `.pdf` |
+
+Tables and figures with an S in their number are in the Supplementary Materials of the paper.
 
 The CSV files hold the values and the notes of the tables. The typeset tables follow the format of the journal: they have no comma in four-digit numbers and shorten a few labels.
 
@@ -46,23 +48,23 @@ Some numbers appear only in the text. They are in these files.
 | Section | Numbers | Stored results under `analysis/` |
 |---|---|---|
 | 3.1 | Sample sizes, exposures per video | `measures/results/check.json`, `measures/results/descriptives.json`, `replication/results/sample_P.json`, `replication/results/sample_K.json` |
-| 3.2, Appendix B | Agreement of the stay indicator with a playing time of more than seven seconds, limits on watch time | `replication/results/agree_Rall.json`, `agree_Sall.json` and `K_S_all_O1.json`, `measures/results/exposure_sample.json` |
-| Appendix B | Agreement of the long-view indicator with its definition | `long_view_rule` in `measures/results/descriptives.json` |
+| 3.2, Supplement S1 | Agreement of the stay indicator with a playing time of more than seven seconds, limits on watch time | `replication/results/agree_Rall.json`, `agree_Sall.json` and `K_S_all_O1.json`, `measures/results/exposure_sample.json` |
+| Supplement S1 | Agreement of the long-view indicator with its definition | `long_view_rule` in `measures/results/descriptives.json` |
 | 4.2, 4.3 | Tests of the first and last segment, breakpoints | `measures/results/curve_*_O1.json`, `splits/results/` |
 | 4.3 | Matching gain over the full period, with equal weights, slopes of the two segments | `gain/results/results.json`, `scales/results/results.json`, `gain_two_segment/results/results.json` |
 | 4.3, Figure 2 | Stay rates of the two exposure modes in the common period | `content_checks/results/results.json` (`D`), `content_checks/results/curves.json` |
-| 4.3, Appendix A.4 | Gain with adjustment for topic categories, duration groups around the peak | `content_checks/results/results.json` (`coverage`, `A1`, `A2`, `A3h`, `A4base`, `A4`, `F`), `content_checks/results/topic_coverage.csv` |
-| 4.4, Appendix A.2 | Taste fit, share of the rise in the gain | `gain/`, `fine_taste/`, `content_checks/results/results.json` (`linear`, `logit`, `LP`, `fine`, `fineLL`, `sameLL`, `ame_*`, `matched_linear_tests`) |
+| 4.3, Supplement S3.2 | Gain with adjustment for topic categories, duration groups around the peak | `content_checks/results/results.json` (`coverage`, `A1`, `A2`, `A3h`, `A4base`, `A4`, `F`), `content_checks/results/topic_coverage.csv` |
+| 4.4, Supplement S3.3 | Taste fit, share of the rise in the gain | `gain/`, `fine_taste/`, `content_checks/results/results.json` (`linear`, `logit`, `LP`, `fine`, `fineLL`, `sameLL`, `ame_*`, `matched_linear_tests`) |
 | 4.5 | Viewers and creators with fixed effects, matching of viewers | `fixed_effects/results/`, `measures/results/profile.json`, `measures/results/matching_*.json` |
 | 4.6 | Consumption-related videos | `topics/results/results.json` |
 | 4.7 | Watch time and completion | `measures/results/curve_*_O3.json`, `curve_*_O4.json` |
-| 4.8, Appendix A.1 | Replication, other feeds, monthly plays | `replication/results/`, `platform_totals/results/results.json` (`platform`) |
-| 4.8, Appendix A.4 | Recorded playing time, two-way clustering | `content_checks/results/results.json` (`base`, `cap`, `C1`, `C1cap`, `C2`, `C3`, `C4`) |
-| Appendix A.3 | Collaborative score | `collaborative/results/results.json` |
-| 4.8, Appendices A.5 and A.6 | Timing of exposures, days off | `timing/results/`, `days_off/results/` |
-| Appendix C, Supplement S3 | Simulation frequencies, agreement of two seeds | `simulations/results/counts.csv` and the console output of `paper/simulation_table.py` |
-| Supplement S1 | Interaction totals for one month | `platform_totals/results/results.json` |
-| Supplement S2 | Advertising videos | `replication/results/ad*.json`, `platform_totals/results/ads.json` |
+| 4.8, Supplement S3.1 | Replication, other feeds, monthly plays | `replication/results/`, `platform_totals/results/results.json` (`platform`) |
+| 4.8, Supplement S3.2 | Recorded playing time, two-way clustering | `content_checks/results/results.json` (`base`, `cap`, `C1`, `C1cap`, `C2`, `C3`, `C4`) |
+| Supplement S3.4 | Collaborative score | `collaborative/results/results.json` |
+| 4.8, Supplement S3.5 and S3.6 | Timing of exposures, days off | `timing/results/`, `days_off/results/` |
+| Supplement S2 | Simulation frequencies, agreement of two seeds | `simulations/results/counts.csv` and the console output of `paper/simulation_table.py` |
+| Supplement S5 | Interaction totals for one month | `platform_totals/results/results.json` |
+| Supplement S4 | Advertising videos | `replication/results/ad*.json`, `platform_totals/results/ads.json` |
 
 The keys of `content_checks/results/results.json` have these meanings.
 
@@ -186,7 +188,7 @@ After the runs, use the programs in `paper/` to write the tables and figures. Th
 
 ## 3. What has been checked
 
-The analyses were run before the programs were arranged in their present form. The arrangement changed paths, labels and file names and removed internal reports and checks. It did not change models, samples, thresholds or random seeds. One line of `replication/code/analysis_ah.py` was corrected afterwards: the shares in Table A5b now count playing times of more than 7 s, as the paper states, and no longer those of exactly 7 s (28 random and 23 algorithmic exposures). No printed number changed.
+The analyses were run before the programs were arranged in their present form. The arrangement changed paths, labels and file names and removed internal reports and checks. It did not change models, samples, thresholds or random seeds. One line of `replication/code/analysis_ah.py` was corrected afterwards: the shares in Table S7b now count playing times of more than 7 s, as the paper states, and no longer those of exactly 7 s (28 random and 23 algorithmic exposures). No printed number changed.
 
 - The programs in `paper/` write the 22 tables and ten figures from the stored results. The tables agree with the paper number by number, the figures pixel by pixel.
 - `content_checks/` and `platform_totals/` were run again in full with the arranged programs, from the working files of the earlier analyses. The results agreed with the stored ones to within 2e-7, and the tables and figures written from the new results were identical.

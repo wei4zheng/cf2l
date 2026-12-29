@@ -1,4 +1,4 @@
-"""Threshold and smooth confounding (Supplement S3): four designs with 500 data sets each.
+"""Threshold and smooth confounding (Supplement S2): four designs with 500 data sets each.
 
 The feature X has no effect on the outcome. The controls enter X and Y through
 indicator functions (threshold) or through tanh, sine and exponential terms

@@ -1,4 +1,4 @@
-"""Write Table S6 from simulations/results/counts.csv and print the figures quoted in Supplement S3."""
+"""Write Table S2 from simulations/results/counts.csv and print the figures quoted in Supplement S2."""
 import argparse
 import csv
 from decimal import Decimal, ROUND_HALF_UP
@@ -33,7 +33,7 @@ ROWS = [
 NOTE = ('Each row rests on 500 or 1000 data sets, except for the row with n = 20,000, which rests on 200. The main version and '
         'the linear version use five random splits, and the other three procedures use the whole data set. The breakpoint is '
         'searched between the 20th and 80th percentiles of X. Figures in parentheses use the wider search range of the analyses '
-        'in the main text (Appendix C, step 3), which runs from about the 6th to the 94th percentile for n = 5000 and from the '
+        'in the main text (Section S2.1, step 3), which runs from about the 6th to the 94th percentile for n = 5000 and from the '
         '5th to the 95th for n = 20,000. In rows with n = 5000 and 1000 data sets, the linear version was run on the first 500. '
         'Two lines is the test of Simonsohn (2018) with clustered standard errors, and end slopes is the test of Lind and '
         'Mehlum (2010). Quadratic requires a significant positive linear term and a significant negative squared term. The '
@@ -74,7 +74,7 @@ if __name__ == '__main__':
                       *[shown(counts, case, t) for t in ('linear', 'two_lines', 'quadratic', 'end_slopes')]])
     lines += [['']*len(COLUMNS), ['Notes', NOTE]+['']*(len(COLUMNS)-2)]
     out.mkdir(parents=True, exist_ok=True)
-    with (out/'TableS6.csv').open('w', newline='', encoding='utf-8-sig') as stream:
+    with (out/'TableS2.csv').open('w', newline='', encoding='utf-8-sig') as stream:
         csv.writer(stream).writerows(lines)
 
     top = max(CRITERIA, key=lambda c: share(counts, c, 'selected'))

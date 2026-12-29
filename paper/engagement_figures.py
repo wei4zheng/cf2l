@@ -1,6 +1,6 @@
 import sys
 if __name__ == '__main__' and '--help' in sys.argv:
-    print('Usage: python paper/engagement_figures.py Write Figures 7 and A1 to A3 from aggregate results.')
+    print('Usage: python paper/engagement_figures.py Write Figures 7 and S1 to S3 from aggregate results.')
     sys.exit(0)
 import os, sys, tempfile
 from pathlib import Path
@@ -11,7 +11,7 @@ sys.path.insert(0,str(out))
 from engagement_tables import G,H,read,groups,logs,np
 out=out/'figures'
 out.mkdir(exist_ok=True)
-number={3:7,4:'A3',5:'A2',7:'A1'}
+number={3:7,4:'S3',5:'S2',7:'S1'}
 tmp=tempfile.TemporaryDirectory(dir=out,prefix='.tmp')
 os.environ['MPLCONFIGDIR']=tmp.name
 import matplotlib as mpl
